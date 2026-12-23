@@ -1,5 +1,7 @@
 # Deva Live Gold Rates — VK DK Jewellers
 
+**[Visit Live Website](https://devansh-code-02.github.io/Deva-live-gold-rets/)** — open directly in your web browser, no download required.
+
 A responsive web application for tracking live **gold and silver rates** across Indian purities — tailored for **Lucknow** and **Varanasi** — designed with an **iOS 27 Liquid Glass** interface (Pearl Daylight and Obsidian Vault dark themes).
 
 ## Features
