@@ -1,0 +1,2053 @@
+/* ==========================================================================
+   VK DK Jewellers — iOS 27 Liquid Glass Design System
+   Authentic Pearl / Champagne Light & Obsidian Vault Dark Editions
+   ========================================================================== */
+
+:root {
+  /* Core Canvas & Typography (Pearl Daylight Default) */
+  --bg-base: #f4f1ec;
+  --bg-canvas:
+    radial-gradient(ellipse 90% 60% at 10% 0%, rgba(236, 214, 173, 0.58) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 92% 8%, rgba(208, 218, 232, 0.56) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 65% at 50% 52%, rgba(255, 252, 245, 0.7) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 55% at 15% 88%, rgba(232, 214, 184, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 92%, rgba(214, 222, 232, 0.45) 0%, transparent 60%),
+    #f3efe8;
+
+  --text-primary: #171512;
+  --text-secondary: #575249;
+  --text-tertiary: #7d776d;
+  --text-on-dark: #fbfaf7;
+
+  /* Precious Metal Accents (restrained, real metal tones) */
+  --gold: #9a6f14;
+  --gold-bright: #c5962c;
+  --gold-soft: rgba(181, 134, 34, 0.12);
+  --gold-ring: rgba(181, 134, 34, 0.34);
+  --silver: #52606d;
+  --silver-soft: rgba(82, 96, 109, 0.11);
+  --up: #157347;
+  --up-bg: rgba(21, 115, 71, 0.1);
+  --down: #b42318;
+  --down-bg: rgba(180, 35, 24, 0.1);
+
+  /* Liquid Glass Materials */
+  --glass-bg: rgba(255, 254, 251, 0.58);
+  --glass-bg-elevated: rgba(255, 255, 253, 0.72);
+  --glass-bg-subtle: rgba(255, 254, 251, 0.38);
+  --glass-bg-nav: rgba(252, 250, 246, 0.68);
+  --glass-bg-input: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-outer: rgba(23, 21, 18, 0.08);
+  --glass-hairline: rgba(23, 21, 18, 0.075);
+  --glass-thumb: rgba(255, 255, 255, 0.94);
+  --glass-thumb-shadow: 0 3px 10px rgba(23, 21, 18, 0.1), 0 1px 2px rgba(23, 21, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --glass-shadow:
+    0 18px 46px -18px rgba(38, 30, 18, 0.14),
+    0 4px 14px -4px rgba(38, 30, 18, 0.06),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.42);
+
+  --glass-shadow-sm:
+    0 8px 24px -10px rgba(38, 30, 18, 0.12),
+    0 1px 3px rgba(38, 28, 14, 0.05),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+
+  --glass-blur: blur(28px) saturate(185%) contrast(1.015);
+  --glass-blur-heavy: blur(36px) saturate(195%) contrast(1.02);
+
+  /* Specular highlight sheen for pointer refraction */
+  --sheen-color: rgba(255, 255, 255, 0.55);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+
+  /* Geometry & Motion */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 26px;
+  --r-xl: 32px;
+  --r-pill: 9999px;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fast: 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --max-w: 1220px;
+}
+
+/* Obsidian Vault Dark Theme (warm charcoal & brushed brass — zero purple) */
+[data-theme="dark"] {
+  --bg-base: #100f0d;
+  --bg-canvas:
+    radial-gradient(ellipse 85% 58% at 12% 0%, rgba(122, 92, 38, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 92% 10%, rgba(68, 79, 92, 0.26) 0%, transparent 56%),
+    radial-gradient(ellipse 70% 60% at 50% 54%, rgba(30, 27, 23, 0.72) 0%, transparent 68%),
+    radial-gradient(ellipse 65% 55% at 18% 92%, rgba(96, 72, 30, 0.18) 0%, transparent 60%),
+    #0e0d0b;
+
+  --text-primary: #f5f1ea;
+  --text-secondary: #c0b8ac;
+  --text-tertiary: #8d8579;
+
+  --gold: #e0b960;
+  --gold-bright: #ecc976;
+  --gold-soft: rgba(224, 185, 96, 0.14);
+  --gold-ring: rgba(224, 185, 96, 0.38);
+  --silver: #cbd5e1;
+  --silver-soft: rgba(203, 213, 225, 0.12);
+  --up: #4ade80;
+  --up-bg: rgba(74, 222, 128, 0.12);
+  --down: #f87171;
+  --down-bg: rgba(248, 113, 113, 0.12);
+
+  --glass-bg: rgba(28, 26, 23, 0.56);
+  --glass-bg-elevated: rgba(36, 33, 29, 0.72);
+  --glass-bg-subtle: rgba(26, 24, 21, 0.38);
+  --glass-bg-nav: rgba(22, 20, 18, 0.7);
+  --glass-bg-input: rgba(18, 17, 15, 0.62);
+  --glass-border: rgba(255, 244, 220, 0.14);
+  --glass-border-outer: rgba(255, 255, 255, 0.06);
+  --glass-hairline: rgba(255, 248, 232, 0.085);
+  --glass-thumb: rgba(255, 247, 228, 0.15);
+  --glass-thumb-shadow: 0 3px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --glass-shadow:
+    0 22px 54px -18px rgba(0, 0, 0, 0.62),
+    0 4px 16px -4px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0.5px rgba(255, 246, 224, 0.17),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.04);
+
+  --glass-shadow-sm:
+    0 10px 28px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0.5px rgba(255, 246, 224, 0.15),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+
+  --sheen-color: rgba(255, 236, 195, 0.09);
+}
+
+/* ==========================================================================
+   Base Reset & Canvas
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  background-image: var(--bg-canvas);
+  background-attachment: fixed;
+  transition: background-color 360ms var(--spring), color 300ms var(--spring);
+  overflow-x: hidden;
+}
+
+/* Subtle organic grain for physical paper/stone texture (no grids!) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.04;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.015em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Liquid Glass Surface Primitives
+   ========================================================================== */
+
+.glass-panel {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition:
+    background 320ms var(--spring),
+    border-color 260ms var(--spring),
+    box-shadow 320ms var(--spring),
+    transform 320ms var(--spring);
+}
+
+/* Optical top rim sheen */
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid var(--glass-border);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* Subtle interactive caustic refraction highlight */
+.glass-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--sheen-color), transparent 62%);
+  transition: opacity 340ms ease;
+  z-index: 0;
+}
+
+.glass-lens:hover::before {
+  opacity: 1;
+}
+
+.glass-lens > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow-sm);
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform 220ms var(--spring), background 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-pill:hover {
+  transform: translateY(-1px);
+  background: var(--glass-thumb);
+}
+
+.glass-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--r-pill);
+  background: var(--text-primary);
+  color: var(--bg-base);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px -10px rgba(23, 21, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 220ms var(--spring), opacity 180ms ease, box-shadow 220ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(23, 21, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #c99d3b 0%, #9f7519 100%);
+  color: #fffdf8;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -8px rgba(154, 111, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 220ms var(--spring), filter 180ms ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* Segmented Control (iOS 27 sliding glass capsule) */
+.segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 21, 18, 0.055);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: inset 0 1px 2px rgba(23, 21, 18, 0.06);
+}
+
+[data-theme="dark"] .segmented {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.segmented .seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: var(--r-pill);
+  background: var(--glass-thumb);
+  box-shadow: var(--glass-thumb-shadow);
+  transition: transform 360ms var(--spring), width 360ms var(--spring);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.segmented button {
+  position: relative;
+  z-index: 1;
+  padding: 7px 15px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 220ms ease;
+}
+
+.segmented button.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.segmented-sm button {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Layout Container & Top Floating Glass Header
+   ========================================================================== */
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.top-nav-wrap {
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.top-nav {
+  pointer-events: auto;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 10px 8px 16px;
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-nav);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #d7b159 0%, #8f6814 100%);
+  color: #fffdf8;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px -4px rgba(154, 111, 20, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-links a {
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-primary);
+  background: rgba(23, 21, 18, 0.055);
+}
+
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] .nav-links a.active {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  background: rgba(23, 21, 18, 0.045);
+  border: 1px solid var(--glass-border-outer);
+  transition: transform 220ms var(--spring), background 180ms ease;
+}
+
+[data-theme="dark"] .icon-btn {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.icon-btn:hover {
+  transform: scale(1.05);
+  background: var(--glass-thumb);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.alert-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.alert-badge[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Hero Showcase — Editorial Photography + Live Glass Rate Sheet
+   ========================================================================== */
+
+.hero {
+  padding: 28px 0 32px;
+}
+
+.hero-frame {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 28px;
+  padding: 40px;
+  box-shadow:
+    0 28px 60px -24px rgba(42, 32, 18, 0.24),
+    0 4px 16px rgba(42, 32, 18, 0.08);
+  border: 1px solid var(--glass-border);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  z-index: 0;
+  transform: scale(1.01);
+  transition: transform 900ms var(--spring);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    98deg,
+    rgba(248, 244, 237, 0.91) 0%,
+    rgba(248, 244, 237, 0.72) 38%,
+    rgba(248, 244, 237, 0.16) 72%,
+    rgba(248, 244, 237, 0.06) 100%
+  );
+}
+
+[data-theme="dark"] .hero-scrim {
+  background: linear-gradient(
+    98deg,
+    rgba(16, 14, 12, 0.9) 0%,
+    rgba(16, 14, 12, 0.7) 40%,
+    rgba(16, 14, 12, 0.28) 76%,
+    rgba(16, 14, 12, 0.14) 100%
+  );
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5.2vw, 62px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hero-lead {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+  flex-shrink: 0;
+}
+
+.status-dot.fallback {
+  background: var(--gold-bright);
+}
+
+.status-dot.loading {
+  background: var(--text-tertiary);
+}
+
+/* Floating Hero Live Rate Sheet */
+.hero-sheet {
+  position: relative;
+  z-index: 2;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow);
+}
+
+.sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--glass-hairline);
+}
+
+.sheet-city {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sheet-sub {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(23, 21, 18, 0.055);
+  border: 1px solid var(--glass-border-outer);
+  transition: transform 200ms var(--spring), background 180ms ease;
+}
+
+[data-theme="dark"] .refresh-btn {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.refresh-btn:hover {
+  background: var(--glass-thumb);
+}
+
+.refresh-btn.spinning svg {
+  animation: spin 800ms linear infinite;
+}
+
+.auto-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--up);
+  background: var(--up-bg);
+  border: 1px solid rgba(21, 115, 71, 0.16);
+  transition: background 180ms ease, color 180ms ease, transform 180ms var(--spring);
+}
+
+.auto-chip.paused {
+  color: var(--text-tertiary);
+  background: rgba(23, 21, 18, 0.055);
+  border-color: var(--glass-border-outer);
+}
+
+[data-theme="dark"] .auto-chip.paused {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auto-chip:active {
+  transform: scale(0.95);
+}
+
+@keyframes tickUpFlash {
+  0% { background-color: var(--up-bg); }
+  100% { background-color: transparent; }
+}
+
+@keyframes tickDownFlash {
+  0% { background-color: var(--down-bg); }
+  100% { background-color: transparent; }
+}
+
+.tick-up {
+  animation: tickUpFlash 900ms ease-out;
+}
+
+.tick-down {
+  animation: tickDownFlash 900ms ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-rate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-rate-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--r-sm);
+  transition: background 180ms ease;
+}
+
+.hero-rate-row:hover {
+  background: rgba(23, 21, 18, 0.04);
+}
+
+[data-theme="dark"] .hero-rate-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hr-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hr-desc {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.hr-right {
+  text-align: right;
+}
+
+.hr-price {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.hr-delta {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+}
+
+.hr-delta.up {
+  color: var(--up);
+  background: var(--up-bg);
+}
+
+.hr-delta.down {
+  color: var(--down);
+  background: var(--down-bg);
+}
+
+.sheet-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+/* Tax Toggle Switch (iOS native style) */
+.ios-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.ios-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ios-switch {
+  position: relative;
+  width: 36px;
+  height: 21px;
+  border-radius: 99px;
+  background: rgba(23, 21, 18, 0.14);
+  transition: background 240ms var(--spring);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .ios-switch {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ios-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 280ms var(--spring);
+}
+
+.ios-toggle input:checked + .ios-switch {
+  background: var(--gold);
+}
+
+.ios-toggle input:checked + .ios-switch::after {
+  transform: translateX(15px);
+}
+
+/* Compact Global Benchmark Strip */
+.ticker-strip {
+  margin-top: 14px;
+  padding: 12px 20px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.ticker-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.ticker-label {
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.ticker-val {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ticker-chg {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ticker-chg.up { color: var(--up); }
+.ticker-chg.down { color: var(--down); }
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+
+.section {
+  padding: 40px 0 18px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.section-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   Primary Live Metal Cards — Lucknow & Varanasi
+   ========================================================================== */
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.metal-card {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 20px;
+  padding: 16px;
+  align-items: center;
+}
+
+.metal-photo {
+  width: 152px;
+  height: 132px;
+  border-radius: var(--r-md);
+  object-fit: cover;
+  box-shadow: 0 10px 22px -12px rgba(23, 21, 18, 0.25);
+}
+
+.metal-body {
+  min-width: 0;
+}
+
+.metal-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+}
+
+.metal-title {
+  margin: 2px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.metal-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-hairline);
+}
+
+.mc-city {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mc-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+.mc-unit {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Comprehensive Gold & Silver Rate Board
+   ========================================================================== */
+
+.board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.board-wrap {
+  padding: 6px;
+}
+
+.board-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.rate-table th {
+  padding: 13px 16px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--glass-hairline);
+  white-space: nowrap;
+}
+
+.rate-table th.r,
+.rate-table td.r {
+  text-align: right;
+}
+
+.rate-table td {
+  padding: 13px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--glass-hairline);
+  vertical-align: middle;
+}
+
+.rate-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rate-table tbody tr {
+  transition: background 150ms ease;
+}
+
+.rate-table tbody tr:hover {
+  background: rgba(23, 21, 18, 0.032);
+}
+
+[data-theme="dark"] .rate-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rate-table tr.group-row td {
+  padding: 12px 16px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+}
+
+.rate-type {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.purity-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.purity-tag.silver {
+  background: var(--silver-soft);
+  color: var(--silver);
+}
+
+.rate-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.price-cell {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.price-cell.muted {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.diff-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+.diff-pill.up {
+  color: var(--up);
+  background: var(--up-bg);
+}
+
+.diff-pill.down {
+  color: var(--down);
+  background: var(--down-bg);
+}
+
+.diff-pill.flat {
+  color: var(--text-tertiary);
+  background: rgba(23, 21, 18, 0.05);
+}
+
+[data-theme="dark"] .diff-pill.flat {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.board-note {
+  padding: 12px 18px 14px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--glass-hairline);
+}
+
+/* ==========================================================================
+   India & UP City Comparison Matrix
+   ========================================================================== */
+
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.city-card {
+  padding: 18px;
+  cursor: pointer;
+}
+
+.city-card.featured {
+  border-color: var(--gold-ring);
+}
+
+.city-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.city-name {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.city-hub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.city-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.city-stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.city-stat-row span:first-child {
+  color: var(--text-secondary);
+}
+
+.city-stat-row span:last-child {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Interactive Historical Trend Chart (iOS Stocks Style)
+   ========================================================================== */
+
+.chart-panel {
+  padding: 24px 26px 20px;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.chart-readout {
+  min-height: 62px;
+}
+
+.chart-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.chart-big {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.chart-price {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.chart-change {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.chart-change.up { color: var(--up); }
+.chart-change.down { color: var(--down); }
+
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  margin: 4px 0 8px;
+}
+
+.chart-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-hairline);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Calculators — Jewellery Bill & Old Gold Exchange
+   ========================================================================== */
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.calc-card {
+  padding: 24px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: var(--glass-bg-input);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: inset 0 1px 2px rgba(23, 21, 18, 0.04);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(23, 21, 18, 0.14);
+  outline: none;
+}
+
+[data-theme="dark"] input[type="range"] {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(23, 21, 18, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* Estimate Slip (real jewellery house bill feel) */
+.slip-card {
+  padding: 24px;
+}
+
+.slip-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--glass-hairline);
+}
+
+.slip-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.slip-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 3px;
+}
+
+.slip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.slip-row span:first-child {
+  color: var(--text-secondary);
+}
+
+.slip-row span:last-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.slip-row.deduct span:last-child {
+  color: var(--up);
+}
+
+.slip-total {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.slip-total-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.slip-total-val {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.slip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.slip-disclaimer {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  line-height: 1.45;
+}
+
+/* Exchange Grid */
+.exchange-panel {
+  padding: 24px;
+  margin-top: 18px;
+}
+
+.exchange-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.exchange-output {
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: rgba(23, 21, 18, 0.035);
+  border: 1px solid var(--glass-hairline);
+}
+
+[data-theme="dark"] .exchange-output {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.eo-val {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 4px 0 10px;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   Showrooms — Lucknow & Varanasi Heritage Flagships
+   ========================================================================== */
+
+.showrooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.showroom-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.showroom-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.showroom-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--spring);
+}
+
+.showroom-card:hover .showroom-img-wrap img {
+  transform: scale(1.03);
+}
+
+.showroom-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.showroom-city {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.showroom-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.showroom-address {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.showroom-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--glass-hairline);
+  font-size: 13px;
+}
+
+.showroom-details strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+
+.showroom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Hallmark / Trust Strip */
+.trust-strip {
+  margin-top: 22px;
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.trust-item h3 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.trust-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  padding: 36px 0 110px;
+  margin-top: 28px;
+  border-top: 1px solid var(--glass-hairline);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.footer-note {
+  max-width: 60ch;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   iOS 27 Modal Sheet (Rate Alerts & Desk Inquiry)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(18, 16, 14, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 340ms var(--spring);
+}
+
+.modal-backdrop.open .modal-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: rgba(23, 21, 18, 0.04);
+  border: 1px solid var(--glass-hairline);
+  font-size: 13px;
+}
+
+[data-theme="dark"] .alert-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.alert-triggered {
+  color: var(--up);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 300;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  background: var(--text-primary);
+  color: var(--bg-base);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 300ms var(--spring);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Floating iOS 27 Liquid Glass Tab Bar */
+.mobile-dock {
+  display: none;
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(calc(100% - 28px), 420px);
+  padding: 6px;
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-nav);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow);
+  justify-content: space-between;
+}
+
+.mobile-dock a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: var(--r-pill);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.mobile-dock a svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-dock a.active {
+  color: var(--text-primary);
+  background: var(--glass-thumb);
+  box-shadow: var(--glass-thumb-shadow);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-frame {
+    grid-template-columns: 1fr;
+    padding: 32px;
+  }
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 244, 237, 0.92) 0%,
+      rgba(248, 244, 237, 0.84) 52%,
+      rgba(248, 244, 237, 0.72) 100%
+    );
+  }
+  [data-theme="dark"] .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 14, 12, 0.9) 0%,
+      rgba(16, 14, 12, 0.8) 55%,
+      rgba(16, 14, 12, 0.74) 100%
+    );
+  }
+  .cities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .calc-grid,
+  .exchange-grid,
+  .showrooms-grid,
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .top-nav-wrap {
+    top: 10px;
+    padding: 0 12px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .mobile-dock {
+    display: flex;
+  }
+  .hero {
+    padding-top: 18px;
+  }
+  .hero-frame {
+    padding: 22px 18px;
+    border-radius: var(--r-lg);
+  }
+  .hero-sheet {
+    padding: 16px;
+  }
+  .metal-card {
+    grid-template-columns: 100px 1fr;
+    gap: 14px;
+  }
+  .metal-photo {
+    width: 100px;
+    height: 100px;
+  }
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-strip {
+    grid-template-columns: 1fr;
+  }
+  .cities-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    padding-bottom: 118px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Print Estimate Slip */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .top-nav-wrap,
+  .mobile-dock,
+  .hero,
+  #rates,
+  #cities,
+  #trends,
+  #exchange-section,
+  #showrooms,
+  .footer,
+  .slip-actions,
+  .calc-card {
+    display: none !important;
+  }
+  .calc-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .slip-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+  }
+}
