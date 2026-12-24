@@ -475,7 +475,7 @@ function renderCitiesGrid() {
               <div class="city-name">${city.name}</div>
               <div class="city-hub">${city.hub}</div>
             </div>
-            ${city.featured ? '<span class="purity-tag">Showroom</span>' : ''}
+            ${city.featured ? '<span class="purity-tag">Primary</span>' : ''}
           </div>
           <div class="city-stats">
             <div class="city-stat-row">
@@ -503,49 +503,6 @@ function renderCitiesGrid() {
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`Showing live rates for ${CITIES[target].name}`);
-    });
-  });
-}
-
-function renderShowrooms() {
-  const grid = document.getElementById('showroomsGrid');
-  const hubs = [CITIES.lucknow, CITIES.varanasi];
-  grid.innerHTML = hubs
-    .map(
-      (c) => `
-      <article class="showroom-card glass-panel">
-        <div class="showroom-img-wrap">
-          <img src="${c.showroom.photo}" alt="${c.showroom.title}" />
-        </div>
-        <div class="showroom-body">
-          <div class="showroom-city">${c.showroom.area}</div>
-          <h3 class="showroom-name">${c.showroom.title}</h3>
-          <p class="showroom-address">${c.showroom.address}</p>
-          <div class="showroom-details">
-            <div>
-              <strong>Hours</strong>
-              <span>${c.showroom.hours}</span>
-            </div>
-            <div>
-              <strong>Counter Desk</strong>
-              <span>${c.showroom.phone}</span>
-            </div>
-          </div>
-          <div style="font-size: 12.5px; color: var(--text-tertiary);">${c.showroom.desk}</div>
-          <div class="showroom-actions">
-            <a href="${c.showroom.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">Directions</a>
-            <button type="button" class="glass-pill" data-showroom-calc="${c.id}">Calculate for ${c.name}</button>
-          </div>
-        </div>
-      </article>`
-    )
-    .join('');
-
-  grid.querySelectorAll('[data-showroom-calc]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.getElementById('calcCity').value = btn.getAttribute('data-showroom-calc');
-      updateBillCalculator();
-      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
     });
   });
 }
@@ -1075,7 +1032,7 @@ function applyTheme(theme) {
 }
 
 function initScrollSpy() {
-  const sections = ['rates', 'cities', 'trends', 'calculator', 'showrooms'];
+  const sections = ['rates', 'cities', 'trends', 'calculator'];
   const links = document.querySelectorAll('.nav-links a, .mobile-dock a');
 
   const observer = new IntersectionObserver(
@@ -1154,7 +1111,6 @@ function init() {
   applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
   populateCalcTypes();
-  renderShowrooms();
   initSegmentedControls();
   initGlassLens();
   bindChartPointer();

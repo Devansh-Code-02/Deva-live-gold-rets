@@ -20,5 +20,3 @@ Because `index.html` uses ES modules (`type="module"`), serve the folder over HT
 python3 -m http.server 8000
 ```
 Then open `http://localhost:8000`.
-
-> **Note:** Showroom addresses and phone numbers displayed on the page are sample placeholders — update them inside `data.js` before publishing for commercial counter use.

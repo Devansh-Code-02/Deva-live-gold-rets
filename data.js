@@ -36,16 +36,6 @@ export const CITIES = {
     goldOffsetPerGram: 0,
     silverOffsetPerGram: 0,
     featured: true,
-    showroom: {
-      title: 'VK DK Jewellers — Lucknow Flagship',
-      area: 'Hazratganj, Lucknow',
-      address: 'Shop 14, Ground Floor, Janpath Market Enclave, Hazratganj, Lucknow, UP 226001',
-      hours: '11:00 AM – 8:30 PM (Closed Tuesdays)',
-      phone: '+91 522 401 0000 (Desk Sample)',
-      desk: 'Bridal Lounge · Bullion Desk · BIS Assay Verification',
-      photo: 'assets/showroom-lucknow.jpg',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hazratganj+Lucknow+Uttar+Pradesh',
-    },
   },
   varanasi: {
     id: 'varanasi',
@@ -55,16 +45,6 @@ export const CITIES = {
     goldOffsetPerGram: -6.0, // ₹1,26,200 / 10g vs Lucknow ₹1,26,260 / 10g
     silverOffsetPerGram: 0.1, // Kotak Neo Varanasi: ₹1,60,100 / kg
     featured: true,
-    showroom: {
-      title: 'VK DK Jewellers — Varanasi Heritage Salon',
-      area: 'Thatheri Bazar, Chowk, Varanasi',
-      address: 'K-48/12, Near Kashi Sarrafa Lane, Thatheri Bazar, Chowk, Varanasi, UP 221001',
-      hours: '11:00 AM – 8:00 PM (Closed Mondays)',
-      phone: '+91 542 241 0000 (Desk Sample)',
-      desk: 'Heritage Bridal · Temple & Kundan · Fine Silver Pooja',
-      photo: 'assets/showroom-varanasi.jpg',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Thatheri+Bazar+Chowk+Varanasi+Uttar+Pradesh',
-    },
   },
   kanpur: {
     id: 'kanpur',
