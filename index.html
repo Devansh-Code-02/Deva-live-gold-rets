@@ -12,26 +12,31 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Floating iOS 27 Liquid Glass Top Navigation -->
+  <!-- Floating iOS 27 Liquid Glass Top Bar (Clean: 3-line Menu on top-left) -->
   <div class="top-nav-wrap">
     <header class="top-nav" role="banner">
-      <a href="#top" class="brand" aria-label="VK DK Jewellers Home">
-        <span class="brand-mark" aria-hidden="true">VD</span>
-        <span class="brand-text">
-          <span class="brand-name">VK DK Jewellers</span>
-          <span class="brand-sub">Lucknow · Varanasi</span>
-        </span>
-      </a>
+      <div class="nav-left">
+        <button id="menuOpenBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sideDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#rates" class="active">Live Rates</a>
-        <a href="#cities">Cities</a>
-        <a href="#trends">Trends</a>
-        <a href="#calculator">Calculator</a>
-      </nav>
+        <a href="#home" class="brand" data-nav="home" aria-label="VK DK Jewellers Home">
+          <span class="brand-mark" aria-hidden="true">VD</span>
+          <span class="brand-text">
+            <span class="brand-name">VK DK Jewellers</span>
+            <span class="brand-sub">Lucknow · Varanasi</span>
+          </span>
+        </a>
+      </div>
+
+      <span id="navCurrentView" class="nav-current-view">Home</span>
 
       <div class="nav-actions">
-        <button id="openAlertsBtn" class="icon-btn" type="button" title="Price Alerts" aria-label="Open price alerts">
+        <button id="openAlertsBtn" class="icon-btn" type="button" data-nav="alerts" title="Target Rate Alerts" aria-label="Open target rate alerts">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -52,115 +57,343 @@
     </header>
   </div>
 
+  <!-- Top-Left 3-Line Liquid Glass Side Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Feature Navigation Menu" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">VD</span>
+        <span class="brand-text">
+          <span class="brand-name">VK DK Jewellers</span>
+          <span class="brand-sub">All Features</span>
+        </span>
+      </div>
+      <button id="menuCloseBtn" class="icon-btn" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-group-label">Overview</div>
+    <div class="drawer-list">
+      <button type="button" class="drawer-item active" data-nav="home">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Home</span>
+          <span class="drawer-item-sub">Live summary &amp; quick access</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="drawer-group-label">Live Markets</div>
+    <div class="drawer-list">
+      <button type="button" class="drawer-item" data-nav="rates">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">All Gold &amp; Silver Rates</span>
+          <span class="drawer-item-sub">24 purities · unit &amp; GST switcher</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-nav="cities">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">City Comparison</span>
+          <span class="drawer-item-sub">Lucknow, Varanasi &amp; Indian hubs</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-nav="trends">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Price History &amp; Trends</span>
+          <span class="drawer-item-sub">1D to 1Y interactive chart</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="drawer-group-label">Tools</div>
+    <div class="drawer-list">
+      <button type="button" class="drawer-item" data-nav="calculator">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Bill &amp; GST Calculator</span>
+          <span class="drawer-item-sub">Making charges, HUID &amp; estimate slip</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-nav="exchange">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Old Gold Exchange</span>
+          <span class="drawer-item-sub">Purity melt value &amp; credit estimator</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-nav="alerts">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Target Rate Alerts</span>
+          <span class="drawer-item-sub">Price alerts saved in browser</span>
+        </span>
+        <span id="drawerAlertBadge" class="drawer-item-badge" hidden>0</span>
+      </button>
+    </div>
+
+    <div class="drawer-group-label">Info</div>
+    <div class="drawer-list">
+      <button type="button" class="drawer-item" data-nav="about">
+        <span class="drawer-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Purity &amp; Rate Standards</span>
+          <span class="drawer-item-sub">BIS HUID, XRF &amp; live feed details</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="drawer-foot">
+      Rates auto-refresh every 5 seconds from live spot feeds when online, in Indian Rupees (INR ₹).
+    </div>
+  </aside>
+
   <main id="top" class="container">
-    <!-- Hero Showcase with Editorial Photography & Floating Live Rate Sheet -->
-    <section class="hero" aria-label="Today's Live Bullion Rates">
-      <div class="hero-frame">
-        <img
-          src="assets/hero-jewellery.jpg"
-          alt="Handcrafted 22K Indian bridal gold haar necklace and antique bangles on travertine stone"
-          class="hero-bg"
-        />
-        <div class="hero-scrim" aria-hidden="true"></div>
+    <!-- =================================================================
+         VIEW 1: HOME (Clean, Focused, Airy Landing Page)
+         ================================================================= -->
+    <div class="app-view active" data-view="home">
+      <section class="hero" aria-label="Today's Live Bullion Rates">
+        <div class="hero-frame">
+          <img
+            src="assets/hero-jewellery.jpg"
+            alt="Handcrafted 22K Indian bridal gold haar necklace and antique bangles on travertine stone"
+            class="hero-bg"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero-copy">
-          <div class="hero-eyebrow">Uttar Pradesh Bullion Desk · Est. Heritage Craft</div>
-          <h1 class="hero-title">VK DK Jewellers</h1>
-          <p class="hero-lead">
-            Transparent, real-time gold and silver rates across every Indian purity — calibrated daily for our Hazratganj, Lucknow and Thatheri Bazar, Varanasi counters.
-          </p>
+          <div class="hero-copy">
+            <div class="hero-eyebrow">Uttar Pradesh Bullion Desk · Est. Heritage Craft</div>
+            <h1 class="hero-title">VK DK Jewellers</h1>
+            <p class="hero-lead">
+              Live gold and silver rates across every Indian purity — calibrated for Lucknow and Varanasi. Open the top-left menu to jump into any tool or rate board.
+            </p>
 
-          <div class="hero-controls">
-            <div class="segmented" data-segmented="city" role="tablist" aria-label="Select City">
-              <span class="seg-thumb" aria-hidden="true"></span>
-              <button type="button" class="active" data-city="lucknow" role="tab" aria-selected="true">Lucknow</button>
-              <button type="button" data-city="varanasi" role="tab" aria-selected="false">Varanasi</button>
-              <button type="button" data-city="compare" role="tab" aria-selected="false">Compare Both</button>
+            <div class="hero-controls">
+              <div class="segmented" data-segmented="city" role="tablist" aria-label="Select City">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" class="active" data-city="lucknow" role="tab" aria-selected="true">Lucknow</button>
+                <button type="button" data-city="varanasi" role="tab" aria-selected="false">Varanasi</button>
+                <button type="button" data-city="compare" role="tab" aria-selected="false">Compare Both</button>
+              </div>
+
+              <button type="button" class="btn-primary" data-nav="rates">View All Rates</button>
             </div>
 
-            <a href="#calculator" class="btn-primary">Estimate Bill</a>
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <span id="feedDot" class="status-dot loading" aria-hidden="true"></span>
+                <span id="feedStatus">Connecting to live spot feed…</span>
+              </span>
+              <span class="hero-meta-item" id="lastUpdatedText">23 Dec 2026</span>
+            </div>
           </div>
 
-          <div class="hero-meta">
-            <span class="hero-meta-item">
-              <span id="feedDot" class="status-dot loading" aria-hidden="true"></span>
-              <span id="feedStatus">Connecting to live spot feed…</span>
-            </span>
-            <span class="hero-meta-item" id="lastUpdatedText">23 Dec 2026</span>
-          </div>
+          <!-- Floating Glass Quick Rate Sheet -->
+          <aside class="hero-sheet glass-lens" aria-label="Quick Live Rate Summary">
+            <div class="sheet-top">
+              <div>
+                <div class="sheet-city" id="sheetCityTitle">Lucknow Bullion</div>
+                <div class="sheet-sub" id="sheetCityHub">Hazratganj &amp; Chowk Sarrafa · per 10g / 1 Kg</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                <button id="autoRefreshBtn" class="auto-chip num" type="button" title="Toggle 5-second automatic rate refresh" aria-pressed="true">
+                  <span id="autoRefreshLabel">Auto 5s</span>
+                </button>
+                <button id="refreshRatesBtn" class="refresh-btn" type="button" aria-label="Refresh live gold and silver rates">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+                    <path d="M21 3v5h-5"/>
+                  </svg>
+                  <span>Refresh</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-rate-list" id="heroRateList">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="sheet-foot">
+              <label class="ios-toggle" for="gstToggleHero">
+                <input type="checkbox" id="gstToggleHero" />
+                <span class="ios-switch" aria-hidden="true"></span>
+                <span>Include 3% GST</span>
+              </label>
+              <button type="button" data-nav="alerts" style="color: var(--gold); font-weight: 600;">Set Rate Alert</button>
+            </div>
+          </aside>
         </div>
 
-        <!-- Floating Glass Quick Rate Sheet -->
-        <aside class="hero-sheet glass-lens" aria-label="Quick Live Rate Summary">
-          <div class="sheet-top">
+        <!-- Compact International Spot Reference Strip -->
+        <div class="ticker-strip glass-panel" aria-label="International Market Reference">
+          <div class="ticker-item">
+            <span class="ticker-label">XAU / USD</span>
+            <span class="ticker-val num" id="tickerXau">$3,678.40</span>
+            <span class="ticker-chg up num" id="tickerXauChg">+0.18%</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">XAG / USD</span>
+            <span class="ticker-val num" id="tickerXag">$46.62</span>
+            <span class="ticker-chg up num" id="tickerXagChg">+0.76%</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">USD / INR</span>
+            <span class="ticker-val num" id="tickerFx">₹92.85</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">Gold / Silver Ratio</span>
+            <span class="ticker-val num" id="tickerRatio">78.9 : 1</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">LKO vs VNS (22K)</span>
+            <span class="ticker-val num" id="tickerSpread">₹60 / 10g</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Home Feature Directory (One tap to any section) -->
+      <section class="home-features" aria-label="Explore Features">
+        <div class="home-features-head">
+          <h2 class="home-features-title">Explore Features</h2>
+          <span class="home-features-sub">Also available anytime from the ☰ menu</span>
+        </div>
+
+        <div class="feature-grid">
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="rates">
+            <div class="ft-top">
+              <span class="ft-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </span>
+              <span class="ft-arrow" aria-hidden="true">→</span>
+            </div>
             <div>
-              <div class="sheet-city" id="sheetCityTitle">Lucknow Bullion</div>
-              <div class="sheet-sub" id="sheetCityHub">Hazratganj &amp; Chowk Sarrafa · per 10g / 1 Kg</div>
+              <h3 class="ft-title">All Gold &amp; Silver Rates</h3>
+              <p class="ft-desc">Complete 24-purity board covering 24K to 9K gold and 999 to 650 silver.</p>
             </div>
-            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-              <button id="autoRefreshBtn" class="auto-chip num" type="button" title="Toggle 5-second automatic rate refresh" aria-pressed="true">
-                <span id="autoRefreshLabel">Auto 5s</span>
-              </button>
-              <button id="refreshRatesBtn" class="refresh-btn" type="button" aria-label="Refresh live gold and silver rates">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
-                  <path d="M21 3v5h-5"/>
-                </svg>
-                <span>Refresh</span>
-              </button>
+            <span class="ft-meta">14 Gold · 10 Silver types</span>
+          </button>
+
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="cities">
+            <div class="ft-top">
+              <span class="ft-icon silver">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span class="ft-arrow" aria-hidden="true">→</span>
             </div>
-          </div>
+            <div>
+              <h3 class="ft-title">City Comparison</h3>
+              <p class="ft-desc">Compare Lucknow, Varanasi, Kanpur, Prayagraj, Delhi, Mumbai, Jaipur &amp; Chennai.</p>
+            </div>
+            <span class="ft-meta">8 Indian sarrafa hubs</span>
+          </button>
 
-          <div class="hero-rate-list" id="heroRateList">
-            <!-- Populated dynamically by app.js -->
-          </div>
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="trends">
+            <div class="ft-top">
+              <span class="ft-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+              </span>
+              <span class="ft-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3 class="ft-title">Price History &amp; Trends</h3>
+              <p class="ft-desc">Interactive chart comparing Lucknow and Varanasi rates across 1D to 1Y.</p>
+            </div>
+            <span class="ft-meta">Touch &amp; hover crosshair</span>
+          </button>
 
-          <div class="sheet-foot">
-            <label class="ios-toggle" for="gstToggleHero">
-              <input type="checkbox" id="gstToggleHero" />
-              <span class="ios-switch" aria-hidden="true"></span>
-              <span>Include 3% GST</span>
-            </label>
-            <button id="openAlertFromHero" type="button" style="color: var(--gold); font-weight: 600;">Set Rate Alert</button>
-          </div>
-        </aside>
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="calculator">
+            <div class="ft-top">
+              <span class="ft-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+              </span>
+              <span class="ft-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3 class="ft-title">Bill &amp; GST Calculator</h3>
+              <p class="ft-desc">Build an itemized estimate slip with making charges, HUID hallmarking &amp; 3% GST.</p>
+            </div>
+            <span class="ft-meta">Copy &amp; print quote</span>
+          </button>
+
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="exchange">
+            <div class="ft-top">
+              <span class="ft-icon silver">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <span class="ft-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3 class="ft-title">Old Gold Exchange</h3>
+              <p class="ft-desc">Estimate buyback melt value for existing gold or silver by assay purity.</p>
+            </div>
+            <span class="ft-meta">One-tap apply to bill</span>
+          </button>
+
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="alerts">
+            <div class="ft-top">
+              <span class="ft-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </span>
+              <span class="ft-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3 class="ft-title">Target Rate Alerts</h3>
+              <p class="ft-desc">Save custom ₹ target prices for Lucknow or Varanasi locally in your browser.</p>
+            </div>
+            <span class="ft-meta" id="homeAlertsMeta">Instant target check</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================
+         VIEW 2: ALL GOLD & SILVER RATES (24 Purities)
+         ================================================================= -->
+    <section id="rates" class="app-view section" data-view="rates" aria-labelledby="ratesHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+
+        <div class="segmented segmented-sm" data-segmented="city" role="tablist" aria-label="Select City">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" class="active" data-city="lucknow" role="tab" aria-selected="true">Lucknow</button>
+          <button type="button" data-city="varanasi" role="tab" aria-selected="false">Varanasi</button>
+          <button type="button" data-city="compare" role="tab" aria-selected="false">Compare Both</button>
+        </div>
       </div>
 
-      <!-- Compact International Spot Reference Strip -->
-      <div class="ticker-strip glass-panel" aria-label="International Market Reference">
-        <div class="ticker-item">
-          <span class="ticker-label">XAU / USD</span>
-          <span class="ticker-val num" id="tickerXau">$3,678.40</span>
-          <span class="ticker-chg up num" id="tickerXauChg">+0.18%</span>
-        </div>
-        <div class="ticker-item">
-          <span class="ticker-label">XAG / USD</span>
-          <span class="ticker-val num" id="tickerXag">$46.62</span>
-          <span class="ticker-chg up num" id="tickerXagChg">+0.76%</span>
-        </div>
-        <div class="ticker-item">
-          <span class="ticker-label">USD / INR</span>
-          <span class="ticker-val num" id="tickerFx">₹92.85</span>
-        </div>
-        <div class="ticker-item">
-          <span class="ticker-label">Gold / Silver Ratio</span>
-          <span class="ticker-val num" id="tickerRatio">78.9 : 1</span>
-        </div>
-        <div class="ticker-item">
-          <span class="ticker-label">LKO vs VNS (22K)</span>
-          <span class="ticker-val num" id="tickerSpread">₹60 / 10g</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Comprehensive Live Rate Board -->
-    <section id="rates" class="section" aria-labelledby="ratesHeading">
       <div class="section-head">
         <div>
           <div class="section-kicker">Complete Purity Board</div>
           <h2 id="ratesHeading" class="section-title">Every Gold &amp; Silver Rate in India</h2>
           <p class="section-desc">
-            Switch weight units or compare Hazratganj, Lucknow and Thatheri Bazar, Varanasi side-by-side. Excludes making charges unless calculated below.
+            Switch weight units or compare Hazratganj, Lucknow and Thatheri Bazar, Varanasi side-by-side. Excludes making charges unless calculated in the Bill Calculator.
           </p>
         </div>
 
@@ -172,7 +405,6 @@
         </div>
       </div>
 
-      <!-- Studio Photography Dual Spotlight -->
       <div class="spotlight-grid">
         <article class="metal-card glass-panel glass-lens">
           <img src="assets/gold-bullion.jpg" alt="24K fine gold lotus coin and rectangular bullion bar" class="metal-photo" />
@@ -215,7 +447,6 @@
         </article>
       </div>
 
-      <!-- Unit Switcher & Tax Basis Bar -->
       <div class="board-toolbar">
         <div class="segmented segmented-sm" data-segmented="unit" role="tablist" aria-label="Select Weight Unit">
           <span class="seg-thumb" aria-hidden="true"></span>
@@ -234,7 +465,6 @@
         </label>
       </div>
 
-      <!-- Rate Table inside Liquid Glass Sheet -->
       <div class="glass-panel board-wrap">
         <div class="board-scroll">
           <table class="rate-table" aria-label="Gold and Silver Rates by Purity">
@@ -249,14 +479,23 @@
       </div>
     </section>
 
-    <!-- Uttar Pradesh & India City Benchmarks -->
-    <section id="cities" class="section" aria-labelledby="citiesHeading">
+    <!-- =================================================================
+         VIEW 3: CITY COMPARISON
+         ================================================================= -->
+    <section id="cities" class="app-view section" data-view="cities" aria-labelledby="citiesHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+      </div>
+
       <div class="section-head">
         <div>
           <div class="section-kicker">Regional Reference</div>
           <h2 id="citiesHeading" class="section-title">Lucknow, Varanasi &amp; Major Indian Hubs</h2>
           <p class="section-desc">
-            Indicative 24K, 22K gold (per 10g) and 999 silver (per Kg) comparison across key UP and national sarrafa markets.
+            Indicative 24K, 22K gold (per 10g) and 999 silver (per Kg) comparison across key UP and national sarrafa markets. Tap Lucknow or Varanasi to switch the active city.
           </p>
         </div>
       </div>
@@ -266,8 +505,17 @@
       </div>
     </section>
 
-    <!-- Interactive Historical Trend Chart -->
-    <section id="trends" class="section" aria-labelledby="trendsHeading">
+    <!-- =================================================================
+         VIEW 4: PRICE HISTORY & TRENDS
+         ================================================================= -->
+    <section id="trends" class="app-view section" data-view="trends" aria-labelledby="trendsHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+      </div>
+
       <div class="section-head">
         <div>
           <div class="section-kicker">Market Movement</div>
@@ -323,14 +571,25 @@
       </div>
     </section>
 
-    <!-- Jewellery Bill & Making Charges Calculator -->
-    <section id="calculator" class="section" aria-labelledby="calcHeading">
+    <!-- =================================================================
+         VIEW 5: JEWELLERY BILL & GST CALCULATOR
+         ================================================================= -->
+    <section id="calculator" class="app-view section" data-view="calculator" aria-labelledby="calcHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+
+        <button type="button" class="glass-pill" data-nav="exchange">Old Gold Exchange →</button>
+      </div>
+
       <div class="section-head">
         <div>
           <div class="section-kicker">Transparent Billing</div>
           <h2 id="calcHeading" class="section-title">Jewellery Price &amp; GST Calculator</h2>
           <p class="section-desc">
-            Build a complete showroom estimate before you visit — with live metal value, making charges, BIS hallmarking, old gold exchange, and 3% GST.
+            Build a complete estimate with live metal value, making charges, BIS hallmarking, old gold exchange, and 3% GST.
           </p>
         </div>
       </div>
@@ -339,7 +598,7 @@
         <div class="glass-panel calc-card">
           <div class="field-grid">
             <div class="field">
-              <label for="calcCity">Showroom City</label>
+              <label for="calcCity">City Rate</label>
               <select id="calcCity" class="select">
                 <option value="lucknow">Lucknow (Hazratganj)</option>
                 <option value="varanasi">Varanasi (Thatheri Bazar)</option>
@@ -400,7 +659,6 @@
           </div>
         </div>
 
-        <!-- Crisp Itemized Estimate Slip -->
         <aside class="glass-panel slip-card" aria-label="Estimate Slip">
           <div class="slip-head">
             <div>
@@ -441,7 +699,7 @@
             </div>
           </div>
 
-            <div class="slip-total">
+          <div class="slip-total">
             <span class="slip-total-label">Estimated Payable</span>
             <span class="slip-total-val num" id="slipGrandTotal">—</span>
           </div>
@@ -453,38 +711,51 @@
           </div>
 
           <p class="slip-disclaimer">
-            Indicative counter estimate using live rates. Final invoice is locked at showroom billing after exact weight verification and caratmeter check.
+            Indicative estimate using live rates. Final invoice is locked at billing after exact weight verification and karatmeter check.
           </p>
         </aside>
       </div>
+    </section>
 
-      <!-- Old Gold & Silver Exchange Value Estimator -->
-      <div id="exchange-section" class="glass-panel exchange-panel">
+    <!-- =================================================================
+         VIEW 6: OLD GOLD & SILVER EXCHANGE
+         ================================================================= -->
+    <section id="exchange" class="app-view section" data-view="exchange" aria-labelledby="exchangeHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Upgrade &amp; Exchange</div>
+          <h2 id="exchangeHeading" class="section-title">Old Gold &amp; Silver Exchange Estimator</h2>
+          <p class="section-desc">
+            Estimate the indicative buyback credit of existing gold or silver ornaments using live rates for Lucknow or Varanasi.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass-panel exchange-panel" style="margin-top: 0;">
         <div class="exchange-grid">
-          <div>
-            <div class="section-kicker" style="margin-bottom: 2px;">Upgrade &amp; Exchange</div>
-            <h3 class="serif" style="margin: 0 0 8px; font-size: 27px; font-weight: 600;">Old Gold &amp; Silver Exchange Estimator</h3>
-            <p class="section-desc" style="margin-bottom: 18px;">
-              Estimate the indicative buyback credit of existing gold or silver ornaments before upgrading at Lucknow or Varanasi.
-            </p>
-
-            <div class="field-grid">
-              <div class="field">
-                <label for="exMetal">Metal</label>
-                <select id="exMetal" class="select">
-                  <option value="gold">Old Gold</option>
-                  <option value="silver">Old Silver</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="exWeight">Weight (grams)</label>
-                <input id="exWeight" class="input num" type="number" min="0.5" step="0.5" value="8" />
-              </div>
-              <div class="field full">
-                <label for="exPurity">Assay Purity: <span id="exPurityLabel" class="num" style="color: var(--text-primary);">91.6% (22K)</span></label>
-                <div class="range-row">
-                  <input id="exPurity" type="range" min="50" max="99.9" step="0.1" value="91.6" />
-                </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="exMetal">Metal</label>
+              <select id="exMetal" class="select">
+                <option value="gold">Old Gold</option>
+                <option value="silver">Old Silver</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exWeight">Weight (grams)</label>
+              <input id="exWeight" class="input num" type="number" min="0.5" step="0.5" value="8" />
+            </div>
+            <div class="field full">
+              <label for="exPurity">Assay Purity: <span id="exPurityLabel" class="num" style="color: var(--text-primary);">91.6% (22K)</span></label>
+              <div class="range-row">
+                <input id="exPurity" type="range" min="50" max="99.9" step="0.1" value="91.6" />
               </div>
             </div>
           </div>
@@ -496,15 +767,93 @@
               Net pure weight: — · Standard 1.5% melt margin
             </div>
             <button id="applyExchangeBtn" type="button" class="btn-primary" style="width: 100%;">
-              Apply to Bill Calculator Above
+              Apply to Bill Calculator
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Purity & Transparency Assurances -->
-    <section id="assurances" class="section" aria-label="Purity and Transparency Standards">
+    <!-- =================================================================
+         VIEW 7: TARGET RATE ALERTS (Dedicated Section)
+         ================================================================= -->
+    <section id="alerts" class="app-view section" data-view="alerts" aria-labelledby="alertsHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Price Watch</div>
+          <h2 id="alertsHeading" class="section-title">Target Rate Alerts</h2>
+          <p class="section-desc">
+            Saved locally in your browser. Any alert is highlighted immediately when Lucknow or Varanasi live rates cross your target.
+          </p>
+        </div>
+      </div>
+
+      <div class="alerts-layout">
+        <div class="glass-panel alerts-card">
+          <h3 class="serif" style="margin: 0 0 14px; font-size: 24px; font-weight: 600;">Create New Alert</h3>
+          <form id="alertForm" class="field-grid">
+            <div class="field">
+              <label for="alertCity">City</label>
+              <select id="alertCity" class="select">
+                <option value="lucknow">Lucknow</option>
+                <option value="varanasi">Varanasi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="alertMetal">Purity</label>
+              <select id="alertMetal" class="select">
+                <option value="gold24">24K Gold (per 10g)</option>
+                <option value="gold22" selected>22K Gold (per 10g)</option>
+                <option value="gold18">18K Gold (per 10g)</option>
+                <option value="silver999">Silver 999 (per 1 Kg)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="alertTarget">Notify when rate is at or below (₹)</label>
+              <input id="alertTarget" class="input num" type="number" step="50" required placeholder="e.g. 115000" />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn-gold" style="width: 100%;">Save Alert</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-panel alerts-card">
+          <h3 class="serif" style="margin: 0 0 6px; font-size: 24px; font-weight: 600;">Active Alerts</h3>
+          <p style="margin: 0 0 8px; font-size: 13px; color: var(--text-tertiary);">Checked automatically on every 5-second live refresh.</p>
+          <div id="alertList" class="alert-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 8: PURITY & RATE STANDARDS
+         ================================================================= -->
+    <section id="about" class="app-view section" data-view="about" aria-labelledby="aboutHeading">
+      <div class="view-back-row">
+        <button type="button" class="back-pill" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Transparency</div>
+          <h2 id="aboutHeading" class="section-title">Purity &amp; Rate Standards</h2>
+          <p class="section-desc">
+            How VK DK Jewellers calculates live Indian bullion rates, GST, and hallmarking fees across purities.
+          </p>
+        </div>
+      </div>
+
       <div class="glass-panel trust-strip" style="margin-top: 0;">
         <div class="trust-item">
           <h3>BIS 916 &amp; HUID</h3>
@@ -522,6 +871,25 @@
           <h3>Transparent Buyback</h3>
           <p>Clear printed weight slip separating net metal, stone weight, making charge, and 3% GST.</p>
         </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="glass-panel info-card">
+          <h3>Live Rate Methodology</h3>
+          <ul>
+            <li>Fetches live international spot prices (<code>XAU/INR</code>, <code>XAG/INR</code>, <code>XAU/USD</code>, <code>XAG/USD</code>) every 5 seconds from <strong>gold-api.com</strong>.</li>
+            <li>Converts troy ounces to grams using <code>31.1034768g</code> and applies a standard 15% India import parity adjustment.</li>
+            <li>Applies realistic local sarrafa spreads for Lucknow, Varanasi, and major Indian hubs; falls back cleanly to verified 23 December 2026 UP Sarrafa benchmarks if offline.</li>
+          </ul>
+        </article>
+        <article class="glass-panel info-card">
+          <h3>Indian Billing Rules</h3>
+          <ul>
+            <li><strong>GST:</strong> Standard <strong>3%</strong> on gold/silver metal value, making charges, and studded stones.</li>
+            <li><strong>Hallmarking:</strong> BIS HUID hallmarking fee is ₹45 + 18% GST (₹53.10) per gold piece.</li>
+            <li><strong>Old Exchange:</strong> Indicative melt credit uses 1.5% margin for gold and 6% for silver after assay purity check.</li>
+          </ul>
+        </article>
       </div>
     </section>
   </main>
@@ -549,66 +917,23 @@
 
   <!-- Mobile Bottom Floating iOS 27 Liquid Glass Tab Bar -->
   <nav class="mobile-dock" aria-label="Mobile Navigation">
-    <a href="#rates" class="active">
+    <button type="button" class="active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" data-nav="rates">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
       <span>Rates</span>
-    </a>
-    <a href="#cities">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span>Cities</span>
-    </a>
-    <a href="#trends">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-      <span>Trends</span>
-    </a>
-    <a href="#calculator">
+    </button>
+    <button type="button" data-nav="calculator">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
       <span>Calc</span>
-    </a>
+    </button>
+    <button type="button" id="mobileMenuBtn" aria-label="Open all features menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
   </nav>
-
-  <!-- iOS 27 Glass Sheet Modal: Rate Alerts -->
-  <div id="alertsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h2 id="alertsModalTitle" class="modal-title">Target Rate Alerts</h2>
-        <button id="closeAlertsBtn" class="icon-btn" type="button" aria-label="Close alerts">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p style="margin: 0 0 16px; font-size: 13.5px; color: var(--text-secondary);">
-        Saved locally in your browser. We highlight any alert the moment Lucknow or Varanasi rates cross your target.
-      </p>
-
-      <form id="alertForm" class="field-grid">
-        <div class="field">
-          <label for="alertCity">City</label>
-          <select id="alertCity" class="select">
-            <option value="lucknow">Lucknow</option>
-            <option value="varanasi">Varanasi</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="alertMetal">Purity</label>
-          <select id="alertMetal" class="select">
-            <option value="gold24">24K Gold (per 10g)</option>
-            <option value="gold22" selected>22K Gold (per 10g)</option>
-            <option value="gold18">18K Gold (per 10g)</option>
-            <option value="silver999">Silver 999 (per 1 Kg)</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="alertTarget">Notify when rate is at or below (₹)</label>
-          <input id="alertTarget" class="input num" type="number" step="50" required placeholder="e.g. 115000" />
-        </div>
-        <div class="field full">
-          <button type="submit" class="btn-gold" style="width: 100%;">Save Alert</button>
-        </div>
-      </form>
-
-      <div id="alertList" class="alert-list"></div>
-    </div>
-  </div>
 
   <!-- Toast feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

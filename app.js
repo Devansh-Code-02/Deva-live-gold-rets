@@ -23,7 +23,19 @@ const STORAGE_KEYS = {
 
 const AUTO_REFRESH_SECONDS = 5;
 
+const VIEW_LABELS = {
+  home: 'Home',
+  rates: 'All Rates',
+  cities: 'City Comparison',
+  trends: 'Price Trends',
+  calculator: 'Bill Calculator',
+  exchange: 'Old Exchange',
+  alerts: 'Rate Alerts',
+  about: 'Standards',
+};
+
 const state = {
+  activeView: 'home',
   cityView: 'lucknow', // 'lucknow' | 'varanasi' | 'compare'
   metalFilter: 'all', // 'all' | 'gold' | 'silver'
   unitId: '10',
@@ -498,10 +510,10 @@ function renderCitiesGrid() {
   grid.querySelectorAll('[data-pick-city]').forEach((card) => {
     card.addEventListener('click', () => {
       const target = card.getAttribute('data-pick-city');
-      setSegmentedValue('city', target);
       state.cityView = target;
+      setSegmentedValue('city', target);
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigateTo('rates');
       showToast(`Showing live rates for ${CITIES[target].name}`);
     });
   });
@@ -937,8 +949,26 @@ function renderAlerts() {
     });
   }
 
-  badge.textContent = String(triggeredCount || state.alerts.length);
+  const countText = String(triggeredCount || state.alerts.length);
+  badge.textContent = countText;
   badge.hidden = state.alerts.length === 0;
+
+  const drawerBadge = document.getElementById('drawerAlertBadge');
+  if (drawerBadge) {
+    drawerBadge.textContent = countText;
+    drawerBadge.hidden = state.alerts.length === 0;
+  }
+
+  const homeMeta = document.getElementById('homeAlertsMeta');
+  if (homeMeta) {
+    if (!state.alerts.length) {
+      homeMeta.textContent = 'Instant target check';
+    } else if (triggeredCount > 0) {
+      homeMeta.textContent = `${triggeredCount} target${triggeredCount > 1 ? 's' : ''} reached`;
+    } else {
+      homeMeta.textContent = `${state.alerts.length} active alert${state.alerts.length > 1 ? 's' : ''}`;
+    }
+  }
 }
 
 // ==========================================================================
@@ -951,24 +981,25 @@ function positionThumb(container) {
   if (!thumb || !active) return;
   const cRect = container.getBoundingClientRect();
   const aRect = active.getBoundingClientRect();
+  if (cRect.width === 0 || aRect.width === 0) return;
   thumb.style.width = `${aRect.width}px`;
   thumb.style.transform = `translateX(${aRect.left - cRect.left - 4}px)`;
 }
 
 function setSegmentedValue(groupName, value) {
-  const group = document.querySelector(`.segmented[data-segmented="${groupName}"]`);
-  if (!group) return;
-  group.querySelectorAll('button').forEach((btn) => {
-    const match =
-      btn.dataset.city === value ||
-      btn.dataset.metal === value ||
-      btn.dataset.unit === value ||
-      btn.dataset.chartMetal === value ||
-      btn.dataset.range === value;
-    btn.classList.toggle('active', match);
-    btn.setAttribute('aria-selected', match ? 'true' : 'false');
+  document.querySelectorAll(`.segmented[data-segmented="${groupName}"]`).forEach((group) => {
+    group.querySelectorAll('button').forEach((btn) => {
+      const match =
+        btn.dataset.city === value ||
+        btn.dataset.metal === value ||
+        btn.dataset.unit === value ||
+        btn.dataset.chartMetal === value ||
+        btn.dataset.range === value;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+    positionThumb(group);
   });
-  positionThumb(group);
 }
 
 function initSegmentedControls() {
@@ -976,19 +1007,23 @@ function initSegmentedControls() {
     const key = group.dataset.segmented;
     group.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
-        group.querySelectorAll('button').forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        positionThumb(group);
-
-        if (key === 'city') state.cityView = btn.dataset.city;
-        if (key === 'metal') state.metalFilter = btn.dataset.metal;
-        if (key === 'unit') state.unitId = btn.dataset.unit;
-        if (key === 'chartMetal') state.chartMetal = btn.dataset.chartMetal;
-        if (key === 'range') state.chartRange = btn.dataset.range;
+        const val = btn.dataset[key] || btn.dataset.city || btn.dataset.metal || btn.dataset.unit || btn.dataset.chartMetal || btn.dataset.range;
+        if (key === 'city') {
+          state.cityView = btn.dataset.city;
+          setSegmentedValue('city', state.cityView);
+        } else {
+          group.querySelectorAll('button').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          positionThumb(group);
+          if (key === 'metal') state.metalFilter = val;
+          if (key === 'unit') state.unitId = val;
+          if (key === 'chartMetal') state.chartMetal = val;
+          if (key === 'range') state.chartRange = val;
+        }
         renderAll();
       });
     });
@@ -997,7 +1032,7 @@ function initSegmentedControls() {
 
   window.addEventListener('resize', () => {
     document.querySelectorAll('.segmented').forEach(positionThumb);
-    drawChart();
+    if (state.activeView === 'trends') drawChart();
   });
 }
 
@@ -1012,7 +1047,7 @@ function initGlassLens() {
 }
 
 // ==========================================================================
-// Theme Toggle & Scroll Spy
+// Theme Toggle, 3-Line Drawer & Section View Routing
 // ==========================================================================
 
 function applyTheme(theme) {
@@ -1028,26 +1063,89 @@ function applyTheme(theme) {
   } catch {
     // ignore
   }
-  drawChart();
+  if (state.activeView === 'trends') drawChart();
 }
 
-function initScrollSpy() {
-  const sections = ['rates', 'cities', 'trends', 'calculator'];
-  const links = document.querySelectorAll('.nav-links a, .mobile-dock a');
+function openDrawer() {
+  const drawer = document.getElementById('sideDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const openBtn = document.getElementById('menuOpenBtn');
+  drawer?.classList.add('open');
+  backdrop?.classList.add('open');
+  drawer?.setAttribute('aria-hidden', 'false');
+  backdrop?.setAttribute('aria-hidden', 'false');
+  openBtn?.setAttribute('aria-expanded', 'true');
+}
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries.find((en) => en.isIntersecting);
-      if (!visible) return;
-      const id = visible.target.id;
-      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
-    },
-    { rootMargin: '-35% 0px -55% 0px' }
-  );
+function closeDrawer() {
+  const drawer = document.getElementById('sideDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const openBtn = document.getElementById('menuOpenBtn');
+  drawer?.classList.remove('open');
+  backdrop?.classList.remove('open');
+  drawer?.setAttribute('aria-hidden', 'true');
+  backdrop?.setAttribute('aria-hidden', 'true');
+  openBtn?.setAttribute('aria-expanded', 'false');
+}
 
-  sections.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
+function navigateTo(viewId, { pushHash = true } = {}) {
+  const target = VIEW_LABELS[viewId] ? viewId : 'home';
+  state.activeView = target;
+
+  document.querySelectorAll('.app-view').forEach((v) => {
+    v.classList.toggle('active', v.dataset.view === target);
+  });
+
+  document.querySelectorAll('.drawer-item[data-nav]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.nav === target);
+  });
+
+  document.querySelectorAll('.mobile-dock button[data-nav]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.nav === target);
+  });
+
+  const viewPill = document.getElementById('navCurrentView');
+  if (viewPill) viewPill.textContent = VIEW_LABELS[target];
+
+  if (pushHash && location.hash !== `#${target}`) {
+    history.pushState(null, '', `#${target}`);
+  }
+
+  closeDrawer();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Re-measure sliding segmented thumbs & redraw chart after unhiding a view
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.segmented').forEach(positionThumb);
+    if (target === 'trends') {
+      updateChart({ preserveHover: false });
+    }
+    if (target === 'alerts') {
+      renderAlerts();
+    }
+  });
+}
+
+function initNavigation() {
+  document.getElementById('menuOpenBtn')?.addEventListener('click', openDrawer);
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', openDrawer);
+  document.getElementById('menuCloseBtn')?.addEventListener('click', closeDrawer);
+  document.getElementById('drawerBackdrop')?.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  document.querySelectorAll('[data-nav]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateTo(el.dataset.nav);
+    });
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hash = location.hash.replace('#', '');
+    navigateTo(VIEW_LABELS[hash] ? hash : 'home', { pushHash: false });
   });
 }
 
@@ -1114,7 +1212,7 @@ function init() {
   initSegmentedControls();
   initGlassLens();
   bindChartPointer();
-  initScrollSpy();
+  initNavigation();
 
   // Theme toggle button
   document.getElementById('themeToggle').addEventListener('click', () => {
@@ -1179,7 +1277,7 @@ function init() {
     const credit = updateExchangeCalculator._lastCredit || 0;
     document.getElementById('calcExchange').value = credit;
     updateBillCalculator();
-    document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    navigateTo('calculator');
     showToast(`Applied ${fmtInr.format(credit)} exchange credit to bill`);
   });
 
@@ -1194,21 +1292,7 @@ function init() {
 
   document.getElementById('printQuoteBtn').addEventListener('click', () => window.print());
 
-  // Alerts Modal
-  const modal = document.getElementById('alertsModal');
-  const openModal = () => {
-    renderAlerts();
-    modal.classList.add('open');
-  };
-  const closeModal = () => modal.classList.remove('open');
-
-  document.getElementById('openAlertsBtn').addEventListener('click', openModal);
-  document.getElementById('openAlertFromHero').addEventListener('click', openModal);
-  document.getElementById('closeAlertsBtn').addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
+  // Alerts form inside dedicated #alerts view
   document.getElementById('alertForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const city = document.getElementById('alertCity').value;
@@ -1222,13 +1306,15 @@ function init() {
     showToast(`Alert saved for ${CITIES[city].name}`);
   });
 
-  // Initial render with verified baseline immediately (zero blank screen), then live upgrade
+  // Initial render & route based on URL hash (defaults cleanly to home)
+  const initialHash = location.hash.replace('#', '');
   renderAll();
   updateAutoChip();
-  // Ensure segmented thumbs snap accurately once web fonts finish layout
+  navigateTo(VIEW_LABELS[initialHash] ? initialHash : 'home', { pushHash: false });
+
   document.fonts?.ready.then(() => {
     document.querySelectorAll('.segmented').forEach(positionThumb);
-    drawChart();
+    if (state.activeView === 'trends') drawChart();
   });
 
   refreshLiveRates({ manual: false });
