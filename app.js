@@ -14,7 +14,7 @@ import {
   HALLMARK_FEE_PER_PIECE,
   TROY_OUNCE_GRAMS,
   buildHistoricalSeries,
-} from './data.js?v=20261224-4';
+} from './data.js?v=20261224-5';
 
 const STORAGE_KEYS = {
   theme: 'vkdk_theme',

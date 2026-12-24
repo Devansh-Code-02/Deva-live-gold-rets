@@ -2006,9 +2006,6 @@ input[type="range"]::-webkit-slider-thumb {
   .trust-strip {
     grid-template-columns: 1fr;
   }
-  .cities-grid {
-    grid-template-columns: 1fr;
-  }
   .footer {
     padding-bottom: 118px;
   }
@@ -2487,11 +2484,15 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 @media (max-width: 768px) {
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
   .nav-current-view {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .feature-grid,
+  .cities-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2706,12 +2707,14 @@ select,
     position: sticky;
     left: 0;
     z-index: 2;
-    background: var(--glass-bg-elevated);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(255, 254, 251, 0.96);
     min-width: 165px;
     max-width: 195px;
     box-shadow: 1px 0 0 var(--glass-hairline);
+  }
+  [data-theme="dark"] .rate-table th:first-child,
+  [data-theme="dark"] .rate-table td:first-child {
+    background: rgba(26, 24, 21, 0.96);
   }
   .rate-table tr.group-row td:first-child {
     background: transparent;
