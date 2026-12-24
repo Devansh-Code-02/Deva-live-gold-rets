@@ -14,7 +14,7 @@ import {
   HALLMARK_FEE_PER_PIECE,
   TROY_OUNCE_GRAMS,
   buildHistoricalSeries,
-} from './data.js';
+} from './data.js?v=20261224-4';
 
 const STORAGE_KEYS = {
   theme: 'vkdk_theme',
@@ -983,7 +983,7 @@ function positionThumb(container) {
   const aRect = active.getBoundingClientRect();
   if (cRect.width === 0 || aRect.width === 0) return;
   thumb.style.width = `${aRect.width}px`;
-  thumb.style.transform = `translateX(${aRect.left - cRect.left - 4}px)`;
+  thumb.style.transform = `translateX(${aRect.left - cRect.left + container.scrollLeft - 4}px)`;
 }
 
 function setSegmentedValue(groupName, value) {
@@ -1024,16 +1024,21 @@ function initSegmentedControls() {
           if (key === 'chartMetal') state.chartMetal = val;
           if (key === 'range') state.chartRange = val;
         }
+        if (group.scrollWidth > group.clientWidth) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
         renderAll();
       });
     });
     positionThumb(group);
   });
 
-  window.addEventListener('resize', () => {
+  const relayout = () => {
     document.querySelectorAll('.segmented').forEach(positionThumb);
     if (state.activeView === 'trends') drawChart();
-  });
+  };
+  window.addEventListener('resize', relayout);
+  window.addEventListener('orientationchange', () => setTimeout(relayout, 120));
 }
 
 function initGlassLens() {
