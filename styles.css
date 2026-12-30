@@ -3057,6 +3057,339 @@ select,
   }
 }
 
+/* ==========================================================================
+   iOS 27 Liquid Glass Motion & Micro-Interaction System
+   GPU-composited (transform / opacity only), luxury-restrained timing.
+   ========================================================================== */
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.015);
+  }
+}
+
+@keyframes heroFloat {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.055) translate3d(-0.6%, -0.5%, 0);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheetSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.982);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drawerItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 138, 86, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(22, 138, 86, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 138, 86, 0);
+  }
+}
+
+@keyframes themeSpin {
+  0% {
+    transform: rotate(-140deg) scale(0.72);
+    opacity: 0.45;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes valuePop {
+  0% {
+    opacity: 0.6;
+    transform: translate3d(0, 3px, 0) scale(0.985);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes langSwap {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rcSettle {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.986);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Soft drifting champagne & silver specular light behind glass */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background:
+    radial-gradient(38% 34% at 18% 22%, rgba(212, 175, 95, 0.22), transparent 72%),
+    radial-gradient(34% 32% at 84% 18%, rgba(190, 200, 214, 0.22), transparent 70%),
+    radial-gradient(40% 36% at 72% 82%, rgba(198, 154, 62, 0.14), transparent 72%);
+  will-change: transform;
+  animation: ambientDrift 26s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body::after {
+  opacity: 0.42;
+  background:
+    radial-gradient(38% 34% at 18% 20%, rgba(212, 175, 95, 0.16), transparent 72%),
+    radial-gradient(34% 32% at 85% 24%, rgba(140, 156, 178, 0.12), transparent 70%),
+    radial-gradient(40% 36% at 68% 82%, rgba(181, 134, 34, 0.12), transparent 72%);
+}
+
+/* Slow cinematic breathing on hero studio photography */
+.hero-bg {
+  will-change: transform;
+  animation: heroFloat 24s ease-in-out infinite alternate;
+}
+
+/* Choreographed Home Entrance */
+.app-view[data-view="home"].active .hero-eyebrow {
+  animation: riseIn 440ms var(--spring) 40ms backwards;
+}
+
+.app-view[data-view="home"].active .hero-title {
+  animation: riseIn 500ms var(--spring) 90ms backwards;
+}
+
+.app-view[data-view="home"].active .hero-lead {
+  animation: riseIn 520ms var(--spring) 140ms backwards;
+}
+
+.app-view[data-view="home"].active .hero-controls {
+  animation: riseIn 520ms var(--spring) 190ms backwards;
+}
+
+.app-view[data-view="home"].active .hero-meta {
+  animation: riseIn 500ms var(--spring) 235ms backwards;
+}
+
+.app-view[data-view="home"].active .hero-sheet {
+  animation: sheetSettle 580ms var(--spring) 160ms backwards;
+}
+
+.app-view[data-view="home"].active .ticker-strip {
+  animation: riseIn 480ms var(--spring) 260ms backwards;
+}
+
+.app-view[data-view="home"].active .feature-grid .feature-tile {
+  animation: riseIn 460ms var(--spring) backwards;
+}
+
+.app-view[data-view="home"].active .feature-grid .feature-tile:nth-child(1) { animation-delay: 240ms; }
+.app-view[data-view="home"].active .feature-grid .feature-tile:nth-child(2) { animation-delay: 285ms; }
+.app-view[data-view="home"].active .feature-grid .feature-tile:nth-child(3) { animation-delay: 330ms; }
+.app-view[data-view="home"].active .feature-grid .feature-tile:nth-child(4) { animation-delay: 375ms; }
+.app-view[data-view="home"].active .feature-grid .feature-tile:nth-child(5) { animation-delay: 420ms; }
+.app-view[data-view="home"].active .feature-grid .feature-tile:nth-child(6) { animation-delay: 465ms; }
+
+/* Dedicated View Card Cascade */
+.app-view.active .metal-card,
+.app-view.active .board-wrap,
+.app-view.active .rc-controls,
+.app-view.active .rc-preview-wrap,
+.app-view.active .city-card,
+.app-view.active .chart-panel,
+.app-view.active .hs-card,
+.app-view.active .calc-card,
+.app-view.active .slip-card,
+.app-view.active .exchange-panel,
+.app-view.active .alerts-card,
+.app-view.active .trust-strip,
+.app-view.active .info-card {
+  animation: riseIn 440ms var(--spring) backwards;
+}
+
+.app-view.active .spotlight-grid .metal-card:nth-child(2),
+.app-view.active .ratecard-layout > :nth-child(2),
+.app-view.active .calc-grid > :nth-child(2),
+.app-view.active .info-grid .info-card:nth-child(2) {
+  animation-delay: 75ms;
+}
+
+.app-view.active .board-wrap { animation-delay: 110ms; }
+
+.app-view.active .cities-grid .city-card:nth-child(1) { animation-delay: 35ms; }
+.app-view.active .cities-grid .city-card:nth-child(2) { animation-delay: 70ms; }
+.app-view.active .cities-grid .city-card:nth-child(3) { animation-delay: 105ms; }
+.app-view.active .cities-grid .city-card:nth-child(4) { animation-delay: 140ms; }
+.app-view.active .cities-grid .city-card:nth-child(5) { animation-delay: 175ms; }
+.app-view.active .cities-grid .city-card:nth-child(6) { animation-delay: 210ms; }
+.app-view.active .cities-grid .city-card:nth-child(7) { animation-delay: 245ms; }
+.app-view.active .cities-grid .city-card:nth-child(8) { animation-delay: 280ms; }
+
+.app-view.active .history-stats .hs-card:nth-child(1) { animation-delay: 80ms; }
+.app-view.active .history-stats .hs-card:nth-child(2) { animation-delay: 120ms; }
+.app-view.active .history-stats .hs-card:nth-child(3) { animation-delay: 160ms; }
+.app-view.active .history-stats .hs-card:nth-child(4) { animation-delay: 200ms; }
+
+/* Side Drawer Staggered Glide */
+.side-drawer.open .drawer-item {
+  animation: drawerItemIn 360ms var(--spring) backwards;
+}
+
+.side-drawer.open .drawer-list .drawer-item:nth-child(1) { animation-delay: 55ms; }
+.side-drawer.open .drawer-list .drawer-item:nth-child(2) { animation-delay: 82ms; }
+.side-drawer.open .drawer-list .drawer-item:nth-child(3) { animation-delay: 109ms; }
+.side-drawer.open .drawer-list .drawer-item:nth-child(4) { animation-delay: 136ms; }
+.side-drawer.open .drawer-list .drawer-item:nth-child(5) { animation-delay: 163ms; }
+
+/* Subtle live feed pulse dot */
+.status-dot:not(.fallback):not(.loading) {
+  animation: livePulse 2.4s ease-out infinite;
+}
+
+/* Specular shimmer sweep on primary CTA buttons & brand monogram */
+.btn-gold,
+.btn-whatsapp,
+.brand-mark {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after,
+.btn-whatsapp::after,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 60%
+  );
+  transform: translate3d(-65%, 0, 0) skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover::after,
+  .btn-whatsapp:hover::after,
+  .brand:hover .brand-mark::after {
+    transform: translate3d(65%, 0, 0) skewX(-18deg);
+  }
+
+  .feature-tile:hover .ft-icon {
+    transform: scale(1.07);
+    transition: transform 240ms var(--spring);
+  }
+
+  .city-card:hover,
+  .hs-card:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.city-card,
+.hs-card,
+.ft-icon {
+  transition: transform 260ms var(--spring), border-color 220ms ease, box-shadow 260ms ease;
+}
+
+/* Spring press feedback on glass controls */
+.icon-btn:active,
+.lang-btn:active,
+.back-pill:active,
+.rc-swatch:active,
+.mobile-dock button:active {
+  transform: scale(0.94);
+}
+
+/* Transient state-driven animations */
+.theme-spin svg:not([hidden]) {
+  animation: themeSpin 420ms var(--spring);
+}
+
+.value-pop {
+  animation: valuePop 340ms var(--spring);
+}
+
+.lang-swap {
+  animation: langSwap 280ms var(--spring);
+}
+
+.rc-settle {
+  animation: rcSettle 320ms var(--spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .hero-bg,
+  .status-dot:not(.fallback):not(.loading) {
+    animation: none !important;
+  }
+  .btn-gold::after,
+  .btn-whatsapp::after,
+  .brand-mark::after {
+    display: none !important;
+  }
+}
+
 /* Print Estimate Slip */
 @media print {
   body {

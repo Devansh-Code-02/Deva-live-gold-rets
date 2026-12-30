@@ -21,9 +21,9 @@ import {
   MARKET_HIGHLIGHTS,
   HISTORY_SOURCE,
   buildHistoricalSeries,
-} from './data.js?v=20261230-1';
+} from './data.js?v=20261230-2';
 
-import { I18N } from './i18n.js?v=20261230-1';
+import { I18N } from './i18n.js?v=20261230-2';
 
 const STORAGE_KEYS = {
   theme: 'vkdk_theme',
@@ -67,6 +67,26 @@ const state = {
   intradayTicks: loadIntradayTicks(),
   currentSeries: null,
 };
+
+let chartAnimFrame = null;
+const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function pulseClass(el, className, durationMs = 420) {
+  if (!el || prefersReducedMotion()) return;
+  el.classList.remove(className);
+  // Force reflow so rapid repeated interactions re-trigger smoothly
+  void el.offsetWidth;
+  el.classList.add(className);
+  clearTimeout(el[`__t_${className}`]);
+  el[`__t_${className}`] = setTimeout(() => el.classList.remove(className), durationMs);
+}
+
+function pulsePriceValues() {
+  if (prefersReducedMotion()) return;
+  ['heroRateList', 'spotGoldLko', 'spotGoldVns', 'spotSilverLko', 'spotSilverVns', 'slipGrandTotal'].forEach((id) => {
+    pulseClass(document.getElementById(id), 'value-pop', 360);
+  });
+}
 
 // Localization helpers
 function t(key) {
@@ -685,7 +705,7 @@ function renderCitiesGrid() {
 // Real Historical Price Chart (1D Intraday + Verified 2021–2026 Closes)
 // ==========================================================================
 
-function updateChart({ preserveHover = false } = {}) {
+function updateChart({ preserveHover = false, animate = false } = {}) {
   const lkoGram = getBasePerGramExGst(state.chartMetal, 'lucknow');
   const vnsGram = getBasePerGramExGst(state.chartMetal, 'varanasi');
   const series = buildHistoricalSeries(state.chartMetal, state.chartRange, lkoGram, vnsGram, state.intradayTicks);
@@ -698,7 +718,7 @@ function updateChart({ preserveHover = false } = {}) {
     updateChartReadout(state.hoverIdx);
   }
   updateHistoryHighlights();
-  drawChart();
+  drawChart({ animate });
 }
 
 function updateHistoryHighlights() {
@@ -750,7 +770,7 @@ function getChartPad(width) {
   return { top: 20, right: 16, bottom: 32, left: 82 };
 }
 
-function drawChart() {
+function drawChart({ animate = false } = {}) {
   const canvas = document.getElementById('priceChart');
   const s = state.currentSeries;
   if (!canvas || !s) return;
@@ -758,13 +778,16 @@ function drawChart() {
   const rect = canvas.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0) return;
 
+  if (chartAnimFrame) {
+    cancelAnimationFrame(chartAnimFrame);
+    chartAnimFrame = null;
+  }
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(rect.width * dpr);
   canvas.height = Math.round(rect.height * dpr);
 
   const ctx = canvas.getContext('2d');
-  ctx.scale(dpr, dpr);
-
   const w = rect.width;
   const h = rect.height;
   const pad = getChartPad(w);
@@ -788,29 +811,6 @@ function drawChart() {
   const xAt = (i) => pad.left + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
   const yAt = (v) => pad.top + (1 - (v - minY) / (maxY - minY)) * plotH;
 
-  ctx.clearRect(0, 0, w, h);
-
-  const fontSize = w < 420 ? 9.5 : 11;
-  ctx.font = `500 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
-  const ySteps = 4;
-  const useCompact = ((maxY - minY) / Math.max(minY, 1) > 0.12 && minY >= 100000) || (w < 380 && minY >= 100000);
-  for (let k = 0; k <= ySteps; k++) {
-    const val = minY + (k / ySteps) * (maxY - minY);
-    const y = yAt(val);
-    ctx.strokeStyle = lineCol;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y);
-    ctx.lineTo(w - pad.right, y);
-    ctx.stroke();
-
-    ctx.fillStyle = textCol;
-    const label = useCompact ? `₹${(val / 100000).toFixed(2)}L` : fmtInr.format(Math.round(val));
-    ctx.fillText(label, pad.left - 8, y);
-  }
-
   function traceLine(arr) {
     ctx.beginPath();
     for (let i = 0; i < arr.length; i++) {
@@ -821,71 +821,132 @@ function drawChart() {
     }
   }
 
-  const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
-  grad.addColorStop(0, 'rgba(181, 134, 34, 0.22)');
-  grad.addColorStop(1, 'rgba(181, 134, 34, 0.0)');
-  traceLine(s.lucknow);
-  ctx.lineTo(xAt(n - 1), pad.top + plotH);
-  ctx.lineTo(xAt(0), pad.top + plotH);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
+  const renderFrame = (progress) => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
 
-  ctx.save();
-  ctx.setLineDash([4, 4]);
-  traceLine(s.varanasi);
-  ctx.strokeStyle = silverCol;
-  ctx.globalAlpha = 0.72;
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
-  ctx.restore();
+    const fontSize = w < 420 ? 9.5 : 11;
+    ctx.font = `500 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const ySteps = 4;
+    const useCompact = ((maxY - minY) / Math.max(minY, 1) > 0.12 && minY >= 100000) || (w < 380 && minY >= 100000);
+    for (let k = 0; k <= ySteps; k++) {
+      const val = minY + (k / ySteps) * (maxY - minY);
+      const y = yAt(val);
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(w - pad.right, y);
+      ctx.stroke();
 
-  traceLine(s.lucknow);
-  ctx.strokeStyle = goldCol;
-  ctx.lineWidth = 2.4;
-  ctx.lineJoin = 'round';
-  ctx.stroke();
+      ctx.fillStyle = textCol;
+      const label = useCompact ? `₹${(val / 100000).toFixed(2)}L` : fmtInr.format(Math.round(val));
+      ctx.fillText(label, pad.left - 8, y);
+    }
 
-  ctx.fillStyle = textCol;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  const maxTicks = w < 380 ? 3 : w < 640 ? 4 : 6;
-  const step = Math.max(1, Math.ceil(n / maxTicks));
-  for (let i = 0; i < n; i += step) {
-    ctx.fillText(s.labels[i], xAt(i), pad.top + plotH + 10);
-  }
-  if ((n - 1) % step !== 0 && xAt(n - 1) - xAt(Math.floor((n - 1) / step) * step) > 42) {
-    ctx.fillText(s.labels[n - 1], xAt(n - 1), pad.top + plotH + 10);
-  }
+    ctx.save();
+    if (progress < 1) {
+      ctx.beginPath();
+      ctx.rect(pad.left - 2, pad.top - 10, (plotW + 8) * progress, plotH + 20);
+      ctx.clip();
+    }
 
-  const focusIdx = state.hoverIdx !== null ? state.hoverIdx : n - 1;
-  const fx = xAt(focusIdx);
-  const fyLko = yAt(s.lucknow[focusIdx]);
-  const fyVns = yAt(s.varanasi[focusIdx]);
+    const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+    grad.addColorStop(0, 'rgba(181, 134, 34, 0.22)');
+    grad.addColorStop(1, 'rgba(181, 134, 34, 0.0)');
+    traceLine(s.lucknow);
+    ctx.lineTo(xAt(n - 1), pad.top + plotH);
+    ctx.lineTo(xAt(0), pad.top + plotH);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
 
-  if (state.hoverIdx !== null) {
-    ctx.strokeStyle = goldCol;
-    ctx.globalAlpha = 0.35;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(fx, pad.top);
-    ctx.lineTo(fx, pad.top + plotH);
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    traceLine(s.varanasi);
+    ctx.strokeStyle = silverCol;
+    ctx.globalAlpha = 0.72;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
-    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    traceLine(s.lucknow);
+    ctx.strokeStyle = goldCol;
+    ctx.lineWidth = 2.4;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = textCol;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const maxTicks = w < 380 ? 3 : w < 640 ? 4 : 6;
+    const step = Math.max(1, Math.ceil(n / maxTicks));
+    for (let i = 0; i < n; i += step) {
+      ctx.fillText(s.labels[i], xAt(i), pad.top + plotH + 10);
+    }
+    if ((n - 1) % step !== 0 && xAt(n - 1) - xAt(Math.floor((n - 1) / step) * step) > 42) {
+      ctx.fillText(s.labels[n - 1], xAt(n - 1), pad.top + plotH + 10);
+    }
+
+    const focusIdx = state.hoverIdx !== null ? state.hoverIdx : n - 1;
+    const fx = xAt(focusIdx);
+    const fyLko = yAt(s.lucknow[focusIdx]);
+    const fyVns = yAt(s.varanasi[focusIdx]);
+
+    if (progress >= 0.85) {
+      const dotAlpha = Math.min(1, (progress - 0.85) / 0.15);
+      ctx.save();
+      ctx.globalAlpha = dotAlpha;
+
+      if (state.hoverIdx !== null) {
+        ctx.strokeStyle = goldCol;
+        ctx.globalAlpha = 0.35 * dotAlpha;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(fx, pad.top);
+        ctx.lineTo(fx, pad.top + plotH);
+        ctx.stroke();
+        ctx.globalAlpha = dotAlpha;
+      }
+
+      ctx.fillStyle = silverCol;
+      ctx.beginPath();
+      ctx.arc(fx, fyVns, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = goldCol;
+      ctx.beginPath();
+      ctx.arc(fx, fyLko, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  if (!animate || prefersReducedMotion()) {
+    renderFrame(1);
+    return;
   }
 
-  ctx.fillStyle = silverCol;
-  ctx.beginPath();
-  ctx.arc(fx, fyVns, 4, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = goldCol;
-  ctx.beginPath();
-  ctx.arc(fx, fyLko, 5.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
+  const duration = 520;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    renderFrame(eased);
+    if (t < 1) {
+      chartAnimFrame = requestAnimationFrame(tick);
+    } else {
+      chartAnimFrame = null;
+    }
+  };
+  renderFrame(0);
+  chartAnimFrame = requestAnimationFrame(tick);
 }
 
 function bindChartPointer() {
@@ -1512,7 +1573,8 @@ function initSegmentedControls() {
         if (group.scrollWidth > group.clientWidth) {
           btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
         }
-        renderAll();
+        renderAll({ animateChart: key === 'chartMetal' || key === 'range' });
+        if (key === 'city' || key === 'unit') pulsePriceValues();
       });
     });
     positionThumb(group);
@@ -1606,8 +1668,11 @@ function navigateTo(viewId, { pushHash = true } = {}) {
 
   requestAnimationFrame(() => {
     document.querySelectorAll('.segmented').forEach(positionThumb);
-    if (target === 'trends') updateChart({ preserveHover: false });
-    if (target === 'ratecard') drawRateCard();
+    if (target === 'trends') updateChart({ preserveHover: false, animate: true });
+    if (target === 'ratecard') {
+      drawRateCard();
+      pulseClass(document.getElementById('rcCanvasFrame'), 'rc-settle', 340);
+    }
     if (target === 'alerts') renderAlerts();
   });
 }
@@ -1672,13 +1737,13 @@ function startAutoRefreshLoop() {
 // Render All & Bootstrap
 // ==========================================================================
 
-function renderAll({ preserveChartHover = false } = {}) {
+function renderAll({ preserveChartHover = false, animateChart = false } = {}) {
   renderHeroSheet();
   renderTicker();
   renderSpotlightCards();
   renderRateTable();
   renderCitiesGrid();
-  updateChart({ preserveHover: preserveChartHover });
+  updateChart({ preserveHover: preserveChartHover, animate: animateChart });
   updateBillCalculator();
   updateExchangeCalculator();
   renderAlerts();
@@ -1704,12 +1769,14 @@ function init() {
   // Language toggle (English ↔ हिंदी)
   document.getElementById('langToggle').addEventListener('click', () => {
     applyLanguage(state.lang === 'en' ? 'hi' : 'en', { notify: true });
+    pulseClass(document.querySelector('main'), 'lang-swap', 300);
   });
 
   // Theme toggle
   document.getElementById('themeToggle').addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme');
     applyTheme(cur === 'dark' ? 'light' : 'dark');
+    pulseClass(document.getElementById('themeToggle'), 'theme-spin', 440);
   });
 
   // Refresh live rates & 5-second auto toggle
@@ -1748,18 +1815,22 @@ function init() {
     gstHero.checked = checked;
     gstBoard.checked = checked;
     renderAll();
+    pulsePriceValues();
   };
   gstHero.addEventListener('change', (e) => syncGst(e.target.checked));
   gstBoard.addEventListener('change', (e) => syncGst(e.target.checked));
 
   // WhatsApp Rate Card controls
+  const animateRateCard = () => pulseClass(document.getElementById('rcCanvasFrame'), 'rc-settle', 340);
   document.getElementById('rcCitySelect').addEventListener('change', (e) => {
     state.rcCity = e.target.value;
     drawRateCard();
+    animateRateCard();
   });
   document.getElementById('rcFormatSelect').addEventListener('change', (e) => {
     state.rcFormat = e.target.value;
     drawRateCard();
+    animateRateCard();
   });
   document.getElementById('rcTagline').addEventListener('input', (e) => {
     state.rcTagline = e.target.value;
@@ -1768,6 +1839,7 @@ function init() {
   document.getElementById('rcGstToggle').addEventListener('change', (e) => {
     state.rcIncludeGst = e.target.checked;
     drawRateCard();
+    animateRateCard();
   });
   document.querySelectorAll('.rc-swatch[data-rc-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1775,6 +1847,7 @@ function init() {
       btn.classList.add('active');
       state.rcTheme = btn.dataset.rcTheme;
       drawRateCard();
+      animateRateCard();
     });
   });
   document.getElementById('rcDownloadBtn').addEventListener('click', downloadRateCardPng);
