@@ -21,9 +21,9 @@ import {
   MARKET_HIGHLIGHTS,
   HISTORY_SOURCE,
   buildHistoricalSeries,
-} from './data.js?v=20261230-2';
+} from './data.js?v=20261231-1';
 
-import { I18N } from './i18n.js?v=20261230-2';
+import { I18N } from './i18n.js?v=20261231-1';
 
 const STORAGE_KEYS = {
   theme: 'vkdk_theme',
@@ -1233,7 +1233,7 @@ function drawRateCard() {
     );
     ctx.fillStyle = p.gold;
     ctx.font = `600 21px "Plus Jakarta Sans", sans-serif`;
-    ctx.fillText('VK DK Jewellers  •  Deva Live Gold Rates', cx, H - 92);
+    ctx.fillText('VK DK Jewellers  •  Lucknow · Varanasi', cx, H - 92);
   }
 }
 
@@ -1258,7 +1258,7 @@ function buildRateCardText() {
     lines.push('');
   }
   lines.push(hi ? 'BIS 916 हॉलमार्क · मेकिंग चार्ज अलग' : 'BIS 916 Hallmarked · Making charges extra');
-  lines.push('https://devansh-code-02.github.io/Deva-live-gold-rets/');
+  lines.push('https://devansh-code-02.github.io/VK-DK-Jewellers/');
   return lines.join('\n');
 }
 
