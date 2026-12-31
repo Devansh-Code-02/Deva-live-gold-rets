@@ -21,9 +21,9 @@ import {
   MARKET_HIGHLIGHTS,
   HISTORY_SOURCE,
   buildHistoricalSeries,
-} from './data.js?v=20261231-2';
+} from './data.js?v=20261231-3';
 
-import { I18N } from './i18n.js?v=20261231-2';
+import { I18N } from './i18n.js?v=20261231-3';
 
 const STORAGE_KEYS = {
   theme: 'vkdk_theme',
