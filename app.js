@@ -21,9 +21,9 @@ import {
   MARKET_HIGHLIGHTS,
   HISTORY_SOURCE,
   buildHistoricalSeries,
-} from './data.js?v=20261231-1';
+} from './data.js?v=20261231-2';
 
-import { I18N } from './i18n.js?v=20261231-1';
+import { I18N } from './i18n.js?v=20261231-2';
 
 const STORAGE_KEYS = {
   theme: 'vkdk_theme',
@@ -540,17 +540,16 @@ function renderTicker() {
 
 function renderSpotlightCards() {
   const unit = getSelectedUnit();
-  const silverUnitObj = unit.grams < 10 ? UNITS[5] : unit;
 
   document.getElementById('spotGoldLko').textContent = formatMoney(getCityPerGram(GOLD_TYPES[0], 'lucknow') * unit.grams, unit.grams);
   document.getElementById('spotGoldVns').textContent = formatMoney(getCityPerGram(GOLD_TYPES[0], 'varanasi') * unit.grams, unit.grams);
   document.getElementById('spotGoldUnitLko').textContent = unitFullLabel(unit);
   document.getElementById('spotGoldUnitVns').textContent = unitFullLabel(unit);
 
-  document.getElementById('spotSilverLko').textContent = formatMoney(getCityPerGram(SILVER_TYPES[1], 'lucknow') * silverUnitObj.grams, silverUnitObj.grams);
-  document.getElementById('spotSilverVns').textContent = formatMoney(getCityPerGram(SILVER_TYPES[1], 'varanasi') * silverUnitObj.grams, silverUnitObj.grams);
-  document.getElementById('spotSilverUnitLko').textContent = unitFullLabel(silverUnitObj);
-  document.getElementById('spotSilverUnitVns').textContent = unitFullLabel(silverUnitObj);
+  document.getElementById('spotSilverLko').textContent = formatMoney(getCityPerGram(SILVER_TYPES[1], 'lucknow') * unit.grams, unit.grams);
+  document.getElementById('spotSilverVns').textContent = formatMoney(getCityPerGram(SILVER_TYPES[1], 'varanasi') * unit.grams, unit.grams);
+  document.getElementById('spotSilverUnitLko').textContent = unitFullLabel(unit);
+  document.getElementById('spotSilverUnitVns').textContent = unitFullLabel(unit);
 }
 
 function renderRateTable() {
