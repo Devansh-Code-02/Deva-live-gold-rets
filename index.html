@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>.side-drawer{position:fixed;transform:translateX(-120%);pointer-events:none}.drawer-backdrop{position:fixed;inset:0;opacity:0;pointer-events:none}.app-view:not(.active){display:none}[hidden]{display:none!important}svg{flex-shrink:0}</style>
-  <link rel="stylesheet" href="styles.css?v=20261231-3" />
+  <link rel="stylesheet" href="styles.css?v=20270101-1" />
 </head>
 <body>
   <!-- Floating iOS 27 Liquid Glass Top Bar (Clean: 3-line Menu on top-left) -->
@@ -334,7 +334,7 @@
             <span class="ft-meta" data-i18n="t_ratecard_meta">9:16 Status &amp; 1:1 Post</span>
           </button>
 
-          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="trends">
+          <button type="button" class="feature-tile glass-panel glass-lens" data-nav="trends" aria-label="Price History and Trends">
             <div class="ft-top">
               <span class="ft-icon silver">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
@@ -526,26 +526,37 @@
 
       <div class="ratecard-layout">
         <div class="glass-panel rc-controls">
-          <div class="field">
-            <label for="rcCitySelect" data-i18n="rcCity">Cities on Card</label>
-            <select id="rcCitySelect" class="select">
-              <option value="both" data-i18n="rcCityBoth">Lucknow &amp; Varanasi</option>
-              <option value="lucknow" data-i18n="lucknow">Lucknow</option>
-              <option value="varanasi" data-i18n="varanasi">Varanasi</option>
-            </select>
+          <div class="field-grid" style="gap: 12px;">
+            <div class="field">
+              <label for="rcCitySelect" data-i18n="rcCity">Cities on Card</label>
+              <select id="rcCitySelect" class="select">
+                <option value="both" data-i18n="rcCityBoth">Lucknow &amp; Varanasi</option>
+                <option value="lucknow" data-i18n="lucknow">Lucknow</option>
+                <option value="varanasi" data-i18n="varanasi">Varanasi</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rcFormatSelect" data-i18n="rcFormat">Format</label>
+              <select id="rcFormatSelect" class="select">
+                <option value="story" data-i18n="rcFormatStory">Status 9:16 (1080×1920)</option>
+                <option value="square" data-i18n="rcFormatSquare">Post 1:1 (1080×1080)</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="rcBasisSelect" data-i18n="rcBasis">Weight Basis</label>
+              <select id="rcBasisSelect" class="select">
+                <option value="std" data-i18n="rcBasisStd">Standard (10g Gold / 1 Kg Silver)</option>
+                <option value="1g" data-i18n="rcBasis1g">Per 1 Gram (Both)</option>
+                <option value="pavan" data-i18n="rcBasisPavan">8g Pavan (Gold) / 100g (Silver)</option>
+              </select>
+            </div>
           </div>
 
           <div class="field">
-            <label for="rcFormatSelect" data-i18n="rcFormat">Format</label>
-            <select id="rcFormatSelect" class="select">
-              <option value="story" data-i18n="rcFormatStory">Status 9:16 (1080×1920)</option>
-              <option value="square" data-i18n="rcFormatSquare">Post 1:1 (1080×1080)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label data-i18n="rcTheme">Card Style</label>
-            <div class="rc-theme-row" role="radiogroup" aria-label="Rate card theme">
+            <label data-i18n="rcTheme">Background Style (8 Themes)</label>
+            <div class="rc-theme-row" role="radiogroup" aria-label="Rate card background theme">
               <button type="button" class="rc-swatch active" data-rc-theme="pearl">
                 <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #fbf7f0, #e6d5b2);"></span>
                 <span data-i18n="rcThemePearl">Pearl Ivory</span>
@@ -558,6 +569,57 @@
                 <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #f3e0b5, #b07d18);"></span>
                 <span data-i18n="rcThemeGold">Festive Gold</span>
               </button>
+              <button type="button" class="rc-swatch" data-rc-theme="crimson">
+                <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #691722, #c9993c);"></span>
+                <span data-i18n="rcThemeCrimson">Kashi Crimson</span>
+              </button>
+              <button type="button" class="rc-swatch" data-rc-theme="emerald">
+                <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #0d3a2d, #c9a246);"></span>
+                <span data-i18n="rcThemeEmerald">Emerald Velvet</span>
+              </button>
+              <button type="button" class="rc-swatch" data-rc-theme="rose">
+                <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #f9ece8, #cfa192);"></span>
+                <span data-i18n="rcThemeRose">Rose Silk</span>
+              </button>
+              <button type="button" class="rc-swatch" data-rc-theme="marble">
+                <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #f6f7f9, #d5d9df);"></span>
+                <span data-i18n="rcThemeMarble">Ivory Marble</span>
+              </button>
+              <button type="button" class="rc-swatch" data-rc-theme="sapphire">
+                <span class="rc-swatch-dot" style="background: linear-gradient(135deg, #10203b, #cfab57);"></span>
+                <span data-i18n="rcThemeSapphire">Midnight Navy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="rcPattern">Background Pattern</label>
+            <div class="rc-chip-row" role="radiogroup" aria-label="Background pattern">
+              <button type="button" class="rc-chip active" data-rc-pattern="clean" data-i18n="rcPatClean">Clean Glass</button>
+              <button type="button" class="rc-chip" data-rc-pattern="arch" data-i18n="rcPatArch">Heritage Arch</button>
+              <button type="button" class="rc-chip" data-rc-pattern="sunburst" data-i18n="rcPatSunburst">Sunburst Glow</button>
+              <button type="button" class="rc-chip" data-rc-pattern="lattice" data-i18n="rcPatLattice">Diamond Jaali</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="rcFrame">Border Frame</label>
+            <div class="rc-chip-row cols-3" role="radiogroup" aria-label="Card border frame">
+              <button type="button" class="rc-chip active" data-rc-frame="double" data-i18n="rcFrameDouble">Double Line</button>
+              <button type="button" class="rc-chip" data-rc-frame="arch" data-i18n="rcFrameArch">Classic Arch</button>
+              <button type="button" class="rc-chip" data-rc-frame="minimal" data-i18n="rcFrameMinimal">Minimal</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="rcRowsLabel">Show on Card</label>
+            <div class="rc-check-grid" id="rcRowsGroup">
+              <label class="rc-check"><input type="checkbox" data-rc-row="g24" checked /><span>24K Gold (999.9)</span></label>
+              <label class="rc-check"><input type="checkbox" data-rc-row="g22" checked /><span>22K Gold (916)</span></label>
+              <label class="rc-check"><input type="checkbox" data-rc-row="g18" checked /><span>18K Gold (750)</span></label>
+              <label class="rc-check"><input type="checkbox" data-rc-row="g14" checked /><span>14K Gold (585)</span></label>
+              <label class="rc-check"><input type="checkbox" data-rc-row="s999" checked /><span>999 Silver</span></label>
+              <label class="rc-check"><input type="checkbox" data-rc-row="s925" checked /><span>925 Sterling</span></label>
             </div>
           </div>
 
@@ -566,11 +628,23 @@
             <input id="rcTagline" class="input" type="text" maxlength="60" placeholder="BIS 916 Hallmarked · Pure Trust" />
           </div>
 
-          <label class="ios-toggle" for="rcGstToggle">
-            <input type="checkbox" id="rcGstToggle" />
-            <span class="ios-switch" aria-hidden="true"></span>
-            <span data-i18n="includeGst">Include 3% GST</span>
-          </label>
+          <div class="field">
+            <label for="rcContact" data-i18n="rcContactLabel">Optional Contact / Branch Line</label>
+            <input id="rcContact" class="input" type="text" maxlength="56" placeholder="e.g. Call / WhatsApp: +91 98XXX XXXXX" />
+          </div>
+
+          <div class="rc-toggles-stack">
+            <label class="ios-toggle" for="rcGstToggle">
+              <input type="checkbox" id="rcGstToggle" />
+              <span class="ios-switch" aria-hidden="true"></span>
+              <span data-i18n="includeGst">Include 3% GST</span>
+            </label>
+            <label class="ios-toggle" for="rcHeritageToggle">
+              <input type="checkbox" id="rcHeritageToggle" checked />
+              <span class="ios-switch" aria-hidden="true"></span>
+              <span data-i18n="rcShowHeritage">Show “Since 1880 · Five Generations”</span>
+            </label>
+          </div>
 
           <div class="rc-actions">
             <button id="rcShareBtn" type="button" class="btn-whatsapp full">
@@ -657,7 +731,7 @@
               <button type="button" data-chart-metal="gold24">24K</button>
               <button type="button" class="active" data-chart-metal="gold22">22K</button>
               <button type="button" data-chart-metal="gold18">18K</button>
-              <button type="button" data-chart-metal="silver999">Silver 999</button>
+              <button type="button" data-chart-metal="silver999" data-i18n="chartSilverBtn">Silver 999</button>
             </div>
 
             <div class="segmented segmented-sm" data-segmented="range" aria-label="Chart Timeframe">
@@ -695,17 +769,17 @@
         <div class="glass-panel hs-card">
           <div class="hs-label" data-i18n="hl2026Start">2026 Open</div>
           <div class="hs-val num" id="hlStartVal">—</div>
-          <div class="hs-sub">1 Jan 2026</div>
+          <div class="hs-sub" data-i18n="hlOpenDate">1 Jan 2026</div>
         </div>
         <div class="glass-panel hs-card">
           <div class="hs-label" data-i18n="hlYoy">2026 Change</div>
           <div class="hs-val num" id="hlYoyVal">—</div>
-          <div class="hs-sub">1 Jan → 30 Dec</div>
+          <div class="hs-sub" data-i18n="hlRangeDate">1 Jan → 30 Dec</div>
         </div>
         <div class="glass-panel hs-card">
           <div class="hs-label" data-i18n="hlSource">Source</div>
           <div class="hs-val" style="font-size: 14px;">GoldRateToday</div>
-          <div class="hs-sub">Verified 30 Dec 2026</div>
+          <div class="hs-sub" data-i18n="hlVerified">Verified 30 Dec 2026</div>
         </div>
       </div>
     </section>
@@ -788,7 +862,7 @@
               <input id="calcExchange" class="input num" type="number" min="0" step="100" value="0" />
             </div>
 
-            <div class="field full" style="flex-direction: row; align-items: center; justify-content: space-between; padding-top: 4px;">
+            <div class="field full" id="calcHallmarkRow" style="flex-direction: row; align-items: center; justify-content: space-between; padding-top: 4px;">
               <label class="ios-toggle" for="calcHallmark">
                 <input type="checkbox" id="calcHallmark" checked />
                 <span class="ios-switch" aria-hidden="true"></span>
@@ -900,6 +974,7 @@
           </div>
 
           <div class="exchange-output">
+            <div style="font-size: 11.5px; font-weight: 600; color: var(--gold); margin-bottom: 6px;" id="exCityIndicator"></div>
             <div class="metal-label" data-i18n="exCreditLabel">Indicative Exchange Credit</div>
             <div class="eo-val num" id="exCreditVal">—</div>
             <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;" id="exBreakdown"></div>
@@ -993,38 +1068,38 @@
 
       <div class="glass-panel trust-strip" style="margin-top: 0;">
         <div class="trust-item">
-          <h3>BIS 916 &amp; HUID</h3>
-          <p>Every gold ornament carries a 6-digit laser HUID hallmark verifiable directly inside the BIS Care app.</p>
+          <h3 data-i18n="abT1">BIS 916 &amp; HUID</h3>
+          <p data-i18n="abP1">Every gold ornament carries a 6-digit laser HUID hallmark verifiable directly inside the BIS Care app.</p>
         </div>
         <div class="trust-item">
-          <h3>XRF Purity Check</h3>
-          <p>Non-destructive digital karatmeter testing during every purchase or old-gold exchange.</p>
+          <h3 data-i18n="abT2">XRF Purity Check</h3>
+          <p data-i18n="abP2">Non-destructive digital karatmeter testing during every purchase or old-gold exchange.</p>
         </div>
         <div class="trust-item">
-          <h3>Rate Lock Option</h3>
-          <p>Confirmed bridal bookings can lock a quoted market rate during active trading hours.</p>
+          <h3 data-i18n="abT3">Rate Lock Option</h3>
+          <p data-i18n="abP3">Confirmed bridal bookings can lock a quoted market rate during active trading hours.</p>
         </div>
         <div class="trust-item">
-          <h3>Transparent Buyback</h3>
-          <p>Clear printed weight slip separating net metal, stone weight, making charge, and 3% GST.</p>
+          <h3 data-i18n="abT4">Transparent Buyback</h3>
+          <p data-i18n="abP4">Clear printed weight slip separating net metal, stone weight, making charge, and 3% GST.</p>
         </div>
       </div>
 
       <div class="info-grid">
         <article class="glass-panel info-card">
-          <h3>Live Rate &amp; Real History Methodology</h3>
+          <h3 data-i18n="abCard1Title">Live Rate &amp; Real History Methodology</h3>
           <ul>
-            <li>Fetches live spot prices (<code>XAU/INR</code>, <code>XAG/INR</code>, <code>XAU/USD</code>, <code>XAG/USD</code>) every 5 seconds from <strong>gold-api.com</strong>.</li>
-            <li>Converts troy ounces to grams using <code>31.1034768g</code> with standard 15% India import parity.</li>
-            <li>Historical <code>7D</code>, <code>1M</code>, <code>3M</code>, <code>1Y</code>, and <code>5Y</code> charts use verified India market closes (2021–30 Dec 2026); <code>1D</code> records real live ticks during your session.</li>
+            <li data-i18n="abCard1L1">Fetches live spot prices (XAU/INR, XAG/INR, XAU/USD, XAG/USD) every 5 seconds from gold-api.com.</li>
+            <li data-i18n="abCard1L2">Converts troy ounces to grams using 31.1034768g with standard 15% India import &amp; local Sarrafa parity.</li>
+            <li data-i18n="abCard1L3">Historical 7D, 1M, 3M, 1Y, and 5Y charts use verified India market closes (2021–30 Dec 2026); 1D records real live ticks during your session.</li>
           </ul>
         </article>
         <article class="glass-panel info-card">
-          <h3>Indian Billing Rules</h3>
+          <h3 data-i18n="abCard2Title">Indian Billing Rules</h3>
           <ul>
-            <li><strong>GST:</strong> Standard <strong>3%</strong> on gold/silver metal value, making charges, and studded stones.</li>
-            <li><strong>Hallmarking:</strong> BIS HUID hallmarking fee is ₹45 + 18% GST (₹53.10) per gold piece.</li>
-            <li><strong>Old Exchange:</strong> Indicative melt credit uses 1.5% margin for gold and 6% for silver after assay purity check.</li>
+            <li data-i18n="abCard2L1">GST: Standard 3% on gold/silver metal value, making charges, and studded stones.</li>
+            <li data-i18n="abCard2L2">Hallmarking: BIS HUID hallmarking fee is ₹45 + 18% GST (₹53.10) per gold piece.</li>
+            <li data-i18n="abCard2L3">Old Exchange: Indicative melt credit uses 1.5% margin for gold and 6% for silver after assay purity check.</li>
           </ul>
         </article>
       </div>
@@ -1042,11 +1117,11 @@
           </span>
         </div>
         <p class="footer-note" data-i18n="footerNote">
-          Rates are pulled live from international spot feeds when available (adjusted for standard Indian import parity) or fall back to verified 30 December 2026 India &amp; UP Sarrafa benchmarks.
+          Rates are pulled live from international spot feeds when available (adjusted for standard 15% Indian import parity) or fall back to verified 30 December 2026 India &amp; UP Sarrafa benchmarks.
         </p>
       </div>
       <div style="font-size: 12.5px; color: var(--text-tertiary); text-align: right;">
-        <div>© 2026 VK DK Jewellers</div>
+        <div>© 2027 VK DK Jewellers</div>
         <div style="margin-top: 4px;" data-i18n="footerAllInr">All rates in Indian Rupees (INR ₹)</div>
       </div>
     </div>
@@ -1075,6 +1150,6 @@
   <!-- Toast feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=20261231-3"></script>
+  <script type="module" src="app.js?v=20270101-1"></script>
 </body>
 </html>

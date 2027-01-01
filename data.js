@@ -591,7 +591,7 @@ export const MARKET_HIGHLIGHTS = {
 };
 
 // Returns REAL verified historical series (ending on live quote when active)
-export function buildHistoricalSeries(metalKey, rangeKey, liveLkoPerGram, liveVnsPerGram, intradayTicks = []) {
+export function buildHistoricalSeries(metalKey, rangeKey, liveLkoPerGram, liveVnsPerGram, intradayTicks = [], options = {}) {
   const isSilver = metalKey === 'silver999';
   const mult = isSilver ? 1000 : 10; // Gold per 10g, Silver per 1 Kg
   const field = isSilver ? 's999' : metalKey === 'gold18' ? 'g18' : metalKey === 'gold22' ? 'g22' : 'g24';
@@ -600,10 +600,16 @@ export function buildHistoricalSeries(metalKey, rangeKey, liveLkoPerGram, liveVn
   const lkoLiveVal = Math.round(liveLkoPerGram * mult);
   const vnsLiveVal = Math.round(liveVnsPerGram * mult);
 
-  // 1D: real session intraday ticks stored in localStorage (+ prev close anchor)
+  // 1D: real session intraday ticks stored in localStorage (+ session open or verified baseline close)
   if (rangeKey === '1D') {
-    const prevBase = isSilver ? BASELINE_MARKET.silver999PrevPerGram : BASELINE_MARKET.gold24PrevPerGram * (metalKey === 'gold18' ? 18 / 24 : metalKey === 'gold22' ? 22 / 24 : 1);
-    const points = [{ label: 'Prev Close', lko: Math.round(prevBase * mult), vns: Math.round((prevBase + vnsOffsetPerGram) * mult) }];
+    const prevBase = Number.isFinite(options.prevBasePerGram)
+      ? options.prevBasePerGram
+      : isSilver
+        ? BASELINE_MARKET.silver999PrevPerGram
+        : BASELINE_MARKET.gold24PrevPerGram * (metalKey === 'gold18' ? 18 / 24 : metalKey === 'gold22' ? 22 / 24 : 1);
+    const prevLabel = options.prevLabel || 'Prev Close';
+    const liveLabel = options.liveLabel || 'Live';
+    const points = [{ label: prevLabel, lko: Math.round(prevBase * mult), vns: Math.round((prevBase + vnsOffsetPerGram) * mult) }];
 
     const validTicks = intradayTicks.filter((t) => Number.isFinite(t.gold24) && Number.isFinite(t.silver999));
     for (const t of validTicks) {
@@ -617,7 +623,7 @@ export function buildHistoricalSeries(metalKey, rangeKey, liveLkoPerGram, liveVn
       });
     }
     if (points.length < 2) {
-      points.push({ label: 'Live', lko: lkoLiveVal, vns: vnsLiveVal });
+      points.push({ label: liveLabel, lko: lkoLiveVal, vns: vnsLiveVal });
     }
     return {
       labels: points.map((p) => p.label),
@@ -645,8 +651,8 @@ export function buildHistoricalSeries(metalKey, rangeKey, liveLkoPerGram, liveVn
   const lucknow = rows.map((r) => Math.round(r[field] * mult));
   const varanasi = rows.map((r) => Math.round((r[field] + vnsOffsetPerGram) * mult));
 
-  // Anchor final data point cleanly to the current live rate when feed is active
-  if (labels.length > 0 && rangeKey !== '1Y') {
+  // Anchor final data point cleanly to the current live/latest rate across all timeframes
+  if (labels.length > 0) {
     lucknow[lucknow.length - 1] = lkoLiveVal;
     varanasi[varanasi.length - 1] = vnsLiveVal;
   }

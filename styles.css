@@ -998,6 +998,7 @@ a {
 .ticker-chg {
   font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .ticker-chg.up { color: var(--up); }
@@ -1290,6 +1291,10 @@ a {
 
 .city-card {
   padding: 18px;
+  cursor: default;
+}
+
+.city-card[data-pick-city] {
   cursor: pointer;
 }
 
@@ -1653,96 +1658,6 @@ input[type="range"]::-webkit-slider-thumb {
   letter-spacing: -0.025em;
 }
 
-/* ==========================================================================
-   Showrooms — Lucknow & Varanasi Heritage Flagships
-   ========================================================================== */
-
-.showrooms-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.showroom-card {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-}
-
-.showroom-img-wrap {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--r-lg) var(--r-lg) 0 0;
-}
-
-.showroom-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms var(--spring);
-}
-
-.showroom-card:hover .showroom-img-wrap img {
-  transform: scale(1.03);
-}
-
-.showroom-body {
-  padding: 22px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.showroom-city {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.showroom-name {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.showroom-address {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.showroom-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  padding-top: 12px;
-  margin-top: 4px;
-  border-top: 1px solid var(--glass-hairline);
-  font-size: 13px;
-}
-
-.showroom-details strong {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-bottom: 2px;
-}
-
-.showroom-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
-}
-
 /* Hallmark / Trust Strip */
 .trust-strip {
   margin-top: 22px;
@@ -1915,12 +1830,16 @@ input[type="range"]::-webkit-slider-thumb {
   width: min(calc(100% - 28px), 420px);
   padding: 6px;
   border-radius: var(--r-pill);
-  background: var(--glass-bg-nav);
-  backdrop-filter: var(--glass-blur-heavy);
-  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  background: rgba(252, 250, 245, 0.92);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
   border: 1px solid var(--glass-border-outer);
   box-shadow: var(--glass-shadow);
   justify-content: space-between;
+}
+
+[data-theme="dark"] .mobile-dock {
+  background: rgba(22, 20, 17, 0.92);
 }
 
 .mobile-dock a {
@@ -1978,7 +1897,6 @@ input[type="range"]::-webkit-slider-thumb {
   }
   .calc-grid,
   .exchange-grid,
-  .showrooms-grid,
   .spotlight-grid {
     grid-template-columns: 1fr;
   }
@@ -2319,26 +2237,26 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .drawer-group-label {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-tertiary);
-  padding: 10px 12px 6px;
+  padding: 6px 12px 3px;
 }
 
 .drawer-list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .drawer-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: 11px;
+  padding: 7px 11px;
   border-radius: var(--r-md);
   text-align: left;
   color: var(--text-secondary);
@@ -2736,11 +2654,14 @@ select,
     background: rgba(26, 24, 21, 0.96);
   }
   .rate-table tr.group-row td:first-child {
+    position: sticky;
+    left: 0;
     background: transparent;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
-    max-width: none;
+    max-width: 100%;
+    white-space: normal;
   }
   .chart-panel {
     padding: 18px 14px 16px;
@@ -2802,11 +2723,36 @@ select,
 
 /* Compact phones (320px – 420px: iPhone SE, small Androids) */
 @media (max-width: 420px) {
+  .top-nav {
+    gap: 6px;
+    padding: 6px 7px;
+  }
+  .nav-left {
+    gap: 7px;
+  }
+  .nav-actions {
+    gap: 5px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
   .brand-sub {
     display: none;
   }
   .brand-name {
-    font-size: 16px;
+    font-size: 14.5px;
+  }
+  .menu-btn,
+  .icon-btn {
+    width: 33px;
+    height: 33px;
+  }
+  .lang-btn {
+    padding: 0 8px;
+    height: 33px;
+    font-size: 11px;
   }
   .hero-frame {
     padding: 18px 14px;
@@ -2948,20 +2894,22 @@ select,
 
 .rc-theme-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
 .rc-swatch {
-  padding: 10px 8px;
+  padding: 9px 6px;
   border-radius: var(--r-sm);
   border: 1.5px solid var(--glass-border-outer);
-  font-size: 12.5px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
   font-weight: 600;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: rgba(23, 21, 18, 0.03);
   transition: transform 180ms var(--spring), border-color 180ms ease;
 }
@@ -2980,6 +2928,77 @@ select,
   height: 28px;
   border-radius: 50%;
   border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.rc-chip-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.rc-chip-row.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rc-chip {
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--glass-border-outer);
+  background: rgba(23, 21, 18, 0.03);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: transform 180ms var(--spring), border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+[data-theme="dark"] .rc-chip {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rc-chip.active {
+  border-color: var(--gold-bright);
+  background: var(--gold-soft);
+  color: var(--text-primary);
+}
+
+.rc-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.rc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--glass-border-outer);
+  background: rgba(23, 21, 18, 0.025);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+[data-theme="dark"] .rc-check {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rc-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--gold);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rc-toggles-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .rc-actions {
@@ -3053,14 +3072,23 @@ select,
 }
 
 @media (max-width: 480px) {
-  .rc-actions,
-  .rc-theme-row {
+  .rc-actions {
     grid-template-columns: 1fr;
+  }
+  .rc-theme-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rc-swatch {
     flex-direction: row;
     justify-content: flex-start;
-    padding: 9px 12px;
+    text-align: left;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .rc-swatch-dot {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
   }
   .history-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3070,9 +3098,9 @@ select,
     font-size: 16px;
   }
   .lang-btn {
-    padding: 0 9px;
+    padding: 0 8px;
     font-size: 11px;
-    height: 34px;
+    height: 33px;
   }
 }
 
